@@ -6,14 +6,15 @@
     "coherenceLevel": "medium",
     "coherenceValue": 0.55,
     "alertLevel": "notice",
-    "alertText": "サンプル: 桜島 南岳付近で変動を検知（ダミー）",
+    "alertText": "桜島で地盤変動の解析結果を確認（変動量は未確定）",
     "stats": [
-      { "icon": "up", "value": "約12mm 隆起", "desc": "桜島 南岳付近で観測（ダミー値）" },
-      { "icon": "expand", "value": "約8mm 拡大", "desc": "火口周辺の開口を検知（ダミー値）" }
+      { "icon": "up", "value": "変動量: 未確定", "desc": "アンラップ画像は取得済み。mm換算・要約テキストは今後反映予定（ダミー値ではなく未入力）" }
     ],
     "trendValueMm": 12,
-    "summary": "サンプルデータです。実際の変動量要約はSNAP解析後に手動で反映します。",
-    "imageUrl": "data/images/2026-06-27_2026-07-04_displacement.png",
+    "summary": "2026-06-27〜07-04のSAR画像ペアでSNAP解析（Interferogram Formation→Goldstein Phase Filtering→Subset/Multi looking→snaphuによるアンラップ）が完了。下の画像は実際のアンラップ済み位相画像です。ただし色から実際のmm単位の変動量へ換算する作業と、コヒーレンス値の正式な統計値はまだ反映されていません。",
+    "imageUrl": "data/images/2026-06-27_2026-07-04_unwrapped.png",
+    "wrappedImageUrl": "data/images/2026-06-27_2026-07-04_wrapped.png",
+    "coherenceImageUrl": "data/images/2026-06-27_2026-07-04_coherence.png",
     "imageBounds": [[31.54, 130.60], [31.63, 130.72]]
   },
   {

@@ -142,6 +142,23 @@ body {
 
 #map { height: 460px; width: 100%; border-radius: 8px; }
 
+.image-type-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.image-type-btn {
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+.image-type-btn.selected { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
 .legend {
   display: flex;
   align-items: center;
@@ -155,6 +172,9 @@ body {
   height: 8px;
   border-radius: 4px;
   background: linear-gradient(90deg, #2563eb, #22c55e, #eab308, #ef4444);
+}
+.legend-bar.grayscale {
+  background: linear-gradient(90deg, #111111, #ffffff);
 }
 
 .map-caption { font-size: 0.72rem; color: var(--text-muted); margin: 8px 0 0; }

@@ -73,9 +73,32 @@ const statsList = document.getElementById('statsList');
 const trendChart = document.getElementById('trendChart');
 const resultSummary = document.getElementById('resultSummary');
 const mapCaption = document.getElementById('mapCaption');
+const imageTypeSwitch = document.getElementById('imageTypeSwitch');
+const legendBar = document.getElementById('legendBar');
+const legendLabelLow = document.getElementById('legendLabelLow');
+const legendLabelHigh = document.getElementById('legendLabelHigh');
 
 const coherenceLabel = { high: '信頼度: 高', medium: '信頼度: 中', low: '信頼度: 低' };
 const statIcon = { up: '↑', down: '↓', expand: '↘' };
+
+const legendPresets = {
+  displacement: { grayscale: false, low: '沈降 -20mm', high: '隆起 +20mm' },
+  phase: { grayscale: false, low: '位相 (低)', high: '位相 (高)' },
+  coherence: { grayscale: true, low: 'コヒーレンス 低', high: 'コヒーレンス 高' }
+};
+
+function setLegend(kind) {
+  const preset = legendPresets[kind] || legendPresets.displacement;
+  legendLabelLow.textContent = preset.low;
+  legendLabelHigh.textContent = preset.high;
+  legendBar.classList.toggle('grayscale', preset.grayscale);
+}
+
+function setOverlayImage(url) {
+  if (insarOverlay) {
+    insarOverlay.setUrl(url);
+  }
+}
 
 function renderStats(stats) {
   statsList.innerHTML = '';
@@ -110,10 +133,40 @@ function renderTrend(doneEntries) {
   </svg>`;
 }
 
+function renderImageTypeSwitch(entry) {
+  imageTypeSwitch.innerHTML = '';
+  if (!entry || !entry.imageUrl) return;
+
+  const variants = [
+    { key: 'displacement', label: '変位（アンラップ）', url: entry.imageUrl }
+  ];
+  if (entry.wrappedImageUrl) variants.push({ key: 'phase', label: '位相（ラップ）', url: entry.wrappedImageUrl });
+  if (entry.coherenceImageUrl) variants.push({ key: 'coherence', label: 'コヒーレンス', url: entry.coherenceImageUrl });
+
+  if (variants.length < 2) return; // 切替の必要がない場合はボタンを出さない
+
+  variants.forEach((v, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'image-type-btn' + (i === 0 ? ' selected' : '');
+    btn.textContent = v.label;
+    btn.addEventListener('click', () => {
+      imageTypeSwitch.querySelectorAll('.image-type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      setOverlayImage(v.url);
+      setLegend(v.key);
+    });
+    imageTypeSwitch.appendChild(btn);
+  });
+
+  setLegend('displacement');
+}
+
 function showResult(entry, allDone) {
   mapCaption.textContent = entry.pairLabel + '（Sentinel-1／プロトタイプ）';
 
   if (insarOverlay) { map.removeLayer(insarOverlay); insarOverlay = null; }
+  imageTypeSwitch.innerHTML = '';
+  setLegend('displacement');
 
   if (!entry || entry.status === 'pending') {
     alertBadge.textContent = '準備中';
@@ -140,6 +193,8 @@ function showResult(entry, allDone) {
   } else if (entry.imageUrl && entry.imageBounds) {
     insarOverlay = L.imageOverlay(entry.imageUrl, entry.imageBounds, { opacity: 0.85 });
   }
+
+  renderImageTypeSwitch(entry);
 }
 
 fetch('data/analyses.json')
