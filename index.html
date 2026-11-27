@@ -23,7 +23,7 @@
   </header>
 
   <div class="banner">
-    ※ これはプロトタイプです。表示されている変動画像・数値・座標はダミー／仮のデータです。
+    ※ これはプロトタイプです。変動の画像と数値は、だいち2号（ALOS-2）の実際の解析結果です。避難港・文化財のピンは代表2か所のみ実際の座標です。
   </div>
 
   <main class="app-main">
@@ -44,8 +44,9 @@
       <section class="control-block">
         <h2>対象データ</h2>
         <dl class="meta-list">
-          <div><dt>観測衛星</dt><dd>Sentinel-1（Cバンド）</dd></div>
-          <div><dt>空間分解能</dt><dd>約90m</dd></div>
+          <div><dt>観測衛星</dt><dd>だいち2号（ALOS-2）PALSAR-2（Lバンド）</dd></div>
+          <div><dt>解析</dt><dd>ISCE2（電離層補正なし）</dd></div>
+          <div><dt>数値の計算</dt><dd>約30m格子</dd></div>
         </dl>
         <p class="control-hint">局所インフラの変動検知は今後改善予定です</p>
       </section>
@@ -55,9 +56,9 @@
       <div id="map"></div>
       <div class="image-type-switch" id="imageTypeSwitch"></div>
       <div class="legend" id="legend">
-        <span class="legend-label" id="legendLabelLow">沈降 -20mm</span>
+        <span class="legend-label" id="legendLabelLow">沈む −10cm</span>
         <span class="legend-bar" id="legendBar"></span>
-        <span class="legend-label" id="legendLabelHigh">隆起 +20mm</span>
+        <span class="legend-label" id="legendLabelHigh">盛り上がる +10cm</span>
       </div>
       <p class="map-caption" id="mapCaption">日付を選択してください</p>
     </section>

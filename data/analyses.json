@@ -1,45 +1,646 @@
 [
   {
-    "date": "2026-06-27",
-    "pairLabel": "2026-06-27 〜 2026-07-04",
+    "date": "2015-07-06",
+    "dateTo": "2015-08-17",
+    "pairLabel": "2015-07-06 〜 2015-08-17",
     "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き・左向き",
+    "track": "p30",
+    "pairNo": "B",
     "coherenceLevel": "medium",
-    "coherenceValue": 0.55,
+    "coherenceValue": 0.34,
+    "measuredRatio": 0.49,
     "alertLevel": "notice",
-    "alertText": "桜島で地盤変動の解析結果を確認（変動量は未確定）",
+    "alertText": "地盤の変動あり（2015年8月の山体膨張）",
     "stats": [
-      { "icon": "up", "value": "変動量: 未確定", "desc": "アンラップ画像は取得済み。mm換算・要約テキストは今後反映予定（ダミー値ではなく未入力）" }
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +5.9cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −4.7cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±2.2cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
     ],
-    "trendValueMm": 12,
-    "summary": "2026-06-27〜07-04のSAR画像ペアでSNAP解析（Interferogram Formation→Goldstein Phase Filtering→Subset/Multi looking→snaphuによるアンラップ）が完了。下の画像は実際のアンラップ済み位相画像です。ただし色から実際のmm単位の変動量へ換算する作業と、コヒーレンス値の正式な統計値はまだ反映されていません。",
-    "imageUrl": "data/images/2026-06-27_2026-07-04_unwrapped.png",
-    "wrappedImageUrl": "data/images/2026-06-27_2026-07-04_wrapped.png",
-    "coherenceImageUrl": "data/images/2026-06-27_2026-07-04_coherence.png",
-    "imageBounds": [[31.54, 130.60], [31.63, 130.72]]
+    "trendCm": 2.4,
+    "trendErrCm": 2.2,
+    "trendValueMm": 24,
+    "summary": "2015年8月の山体膨張をはさむ期間を、電波を左向きに出す観測でとらえた組です。西側が盛り上がる向き（最大約6cm）、東側が沈む向き（最大約5cm）に分かれて見えます。国土地理院の結果とも一致します。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.87）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p30_150706_150817_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p30_150706_150817_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
   },
   {
-    "date": "2026-07-11",
-    "pairLabel": "2026-07-11 〜 2026-07-18",
-    "status": "pending"
+    "date": "2015-07-21",
+    "dateTo": "2015-08-18",
+    "pairLabel": "2015-07-21 〜 2015-08-18",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・北行き",
+    "track": "p131",
+    "pairNo": "No.2",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.48,
+    "measuredRatio": 0.58,
+    "alertLevel": "notice",
+    "alertText": "大きな地盤の変動あり（2015年8月の山体膨張）",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +8.5cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −1.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.7cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": 2.5,
+    "trendErrCm": 1.7,
+    "trendValueMm": 25,
+    "summary": "2015年8月の山体膨張を、反対向き（北行き）の観測でとらえた組です。火口のまわりが最大約8cm盛り上がっています。国土地理院の結果（最大8cm程度）と一致します。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.91）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p131_150721_150818_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p131_150721_150818_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
   },
   {
-    "date": "2026-07-25",
-    "pairLabel": "2026-07-25 〜 2026-08-01",
-    "status": "pending"
+    "date": "2015-08-10",
+    "dateTo": "2015-08-24",
+    "pairLabel": "2015-08-10 〜 2015-08-24",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p23",
+    "pairNo": "No.1",
+    "coherenceLevel": "high",
+    "coherenceValue": 0.47,
+    "measuredRatio": 0.77,
+    "alertLevel": "notice",
+    "alertText": "大きな地盤の変動あり（2015年8月の山体膨張）",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +15.9cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −2.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±2.0cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": 1.4,
+    "trendErrCm": 2.0,
+    "trendValueMm": 14,
+    "summary": "2015年8月15日に火山性地震が多発し、山が急にふくらみました（噴火警戒レベル4）。この期間、火口の南東側が最大約16cm盛り上がっています。国土地理院の結果（最大16cm程度）と一致します。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.86）",
+    "colorRangeCm": 20.0,
+    "imageUrl": "data/images/alos2_p23_150810_150824_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p23_150810_150824_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
   },
   {
-    "date": "2026-08-08",
-    "pairLabel": "2026-08-08 〜 2026-08-15",
-    "status": "pending"
+    "date": "2015-08-17",
+    "dateTo": "2015-08-31",
+    "pairLabel": "2015-08-17 〜 2015-08-31",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き・左向き",
+    "track": "p30",
+    "pairNo": "C",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.32,
+    "measuredRatio": 0.43,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +1.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −2.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.4cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -0.4,
+    "trendErrCm": 1.4,
+    "trendValueMm": -4,
+    "summary": "噴火警戒レベル4の期間ですが、国土地理院も自身の解析も、目立つ変動は見られません。8月15日の膨張はこの期間の前に起きていて、その後は止まっていたことが分かります。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.95）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p30_150817_150831_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p30_150817_150831_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
   },
   {
-    "date": "2026-08-22",
-    "pairLabel": "2026-08-22 〜 2026-08-29",
-    "status": "pending"
+    "date": "2015-08-24",
+    "dateTo": "2016-02-08",
+    "pairLabel": "2015-08-24 〜 2016-02-08",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p23",
+    "pairNo": "A",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.33,
+    "measuredRatio": 0.47,
+    "alertLevel": "notice",
+    "alertText": "地盤の変動あり（沈む向き）",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：ほぼなし",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −7.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.2cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -3.5,
+    "trendErrCm": 1.2,
+    "trendValueMm": -35,
+    "summary": "2015年8月の膨張のあとの約5か月です。南岳の東側が、最大約7cm沈む向きに動きました（国土地理院：最大6cm程度）。変動の中心は、国土地理院より少し山頂寄りに出ています。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.55、おおむね一致）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p23_150824_160208_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p23_150824_160208_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
   },
   {
-    "date": "2026-09-05",
-    "pairLabel": "2026-09-05 〜 2026-09-12",
-    "status": "pending"
+    "date": "2022-06-28",
+    "dateTo": "2022-07-26",
+    "pairLabel": "2022-06-28 〜 2022-07-26",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・北行き",
+    "track": "p131",
+    "pairNo": "No.3",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.51,
+    "measuredRatio": 0.66,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +2.1cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −1.8cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±2.1cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -0.3,
+    "trendErrCm": 2.1,
+    "trendValueMm": -3,
+    "summary": "2022年7月24日の噴火（噴火警戒レベル5）をはさむ期間ですが、国土地理院も自身の解析も、目立つ地盤の変動は見られません。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.86）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p131_220628_220726_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p131_220628_220726_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2023-06-05",
+    "dateTo": "2023-11-06",
+    "pairLabel": "2023-06-05 〜 2023-11-06",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p23",
+    "pairNo": "D",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.34,
+    "measuredRatio": 0.5,
+    "alertLevel": "normal",
+    "alertText": "小さな変化あり",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +5.5cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −1.5cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.6cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": 1.1,
+    "trendErrCm": 1.6,
+    "trendValueMm": 11,
+    "summary": "約5か月の期間で、山頂付近がわずかに盛り上がる向きに動いて見えます（最大約5cm）。国土地理院の画像でも、同じ場所に小さな変化があります。",
+    "gsiCheck": "国土地理院と比べて確認済み（一致度0.81）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p23_230605_231106_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p23_230605_231106_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-05-09",
+    "dateTo": "2025-05-23",
+    "pairLabel": "2025-05-09 〜 2025-05-23",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p21",
+    "pairNo": "No.4",
+    "coherenceLevel": "medium",
+    "coherenceValue": 0.33,
+    "measuredRatio": 0.48,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +2.0cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −3.1cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±2.0cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": 0.3,
+    "trendErrCm": 2.0,
+    "trendValueMm": 3,
+    "summary": "国土地理院も「目立つ変動はない」とした期間です。火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
+    "gsiCheck": "国土地理院の画像と見比べて確認済み",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p21_250509_250523_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p21_250509_250523_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-10-05",
+    "dateTo": "2025-11-16",
+    "pairLabel": "2025-10-05 〜 2025-11-16",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・北行き",
+    "track": "p132",
+    "pairNo": "No.8",
+    "coherenceLevel": "high",
+    "coherenceValue": 0.48,
+    "measuredRatio": 0.85,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：ほぼなし",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −3.6cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.1cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -1.5,
+    "trendErrCm": 1.1,
+    "trendValueMm": -15,
+    "summary": "火口のまわりが、わずかに沈む向きに動いて見えます。ただし大きさは誤差と同じくらいで、空気中の水蒸気の影響の可能性もあるため、沈んだとは言い切れません。",
+    "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p132_251005_251116_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p132_251005_251116_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-10-24",
+    "dateTo": "2025-11-21",
+    "pairLabel": "2025-10-24 〜 2025-11-21",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p21",
+    "pairNo": "No.5",
+    "coherenceLevel": "low",
+    "coherenceValue": 0.22,
+    "measuredRatio": 0.19,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +3.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −4.2cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±2.7cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -1.3,
+    "trendErrCm": 2.7,
+    "trendValueMm": -13,
+    "summary": "この期間は、島の19%しか測れませんでした（2回の撮影位置が約2.7km離れていたため）。数字は参考程度に見てください。",
+    "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p21_251024_251121_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p21_251024_251121_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-11-16",
+    "dateTo": "2025-12-28",
+    "pairLabel": "2025-11-16 〜 2025-12-28",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・北行き",
+    "track": "p132",
+    "pairNo": "No.9",
+    "coherenceLevel": "high",
+    "coherenceValue": 0.45,
+    "measuredRatio": 0.79,
+    "alertLevel": "normal",
+    "alertText": "小さな変化あり",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：ほぼなし",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −5.1cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.0cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -2.3,
+    "trendErrCm": 1.0,
+    "trendValueMm": -23,
+    "summary": "火口のまわりが、沈む向きに最大約5cm動いて見えます。前の期間（2025-10-05〜）から続けて見られますが、空気中の水蒸気の影響の可能性もあるため、沈んだとは言い切れません。",
+    "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p132_251116_251228_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p132_251116_251228_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-11-21",
+    "dateTo": "2025-12-19",
+    "pairLabel": "2025-11-21 〜 2025-12-19",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p21",
+    "pairNo": "No.6",
+    "coherenceLevel": "high",
+    "coherenceValue": 0.46,
+    "measuredRatio": 0.83,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：ほぼなし",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −2.5cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.7cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -0.5,
+    "trendErrCm": 1.7,
+    "trendValueMm": -5,
+    "summary": "火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
+    "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p21_251121_251219_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p21_251121_251219_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2025-12-19",
+    "dateTo": "2026-01-16",
+    "pairLabel": "2025-12-19 〜 2026-01-16",
+    "status": "done",
+    "satellite": "だいち2号（ALOS-2）・南行き",
+    "track": "p21",
+    "pairNo": "No.7",
+    "coherenceLevel": "high",
+    "coherenceValue": 0.43,
+    "measuredRatio": 0.79,
+    "alertLevel": "normal",
+    "alertText": "目立つ変動なし",
+    "stats": [
+      {
+        "icon": "up",
+        "value": "盛り上がり：最大 +1.4cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく盛り上がった所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "down",
+        "value": "沈み込み：最大 −2.0cm",
+        "desc": "火口から半径2.5kmの中で、いちばん大きく沈んだ所の値です（飛び抜けたノイズの点は除いています）。"
+      },
+      {
+        "icon": "expand",
+        "value": "誤差の目安：±1.7cm",
+        "desc": "動いていないはずの場所でも、この程度の見かけの動きが出ます。これより小さい動きは誤差の範囲です。"
+      }
+    ],
+    "trendCm": -0.1,
+    "trendErrCm": 1.7,
+    "trendValueMm": -1,
+    "summary": "火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
+    "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p21_251219_260116_disp.png",
+    "wrappedImageUrl": "data/images/alos2_p21_251219_260116_fringe.png",
+    "imageBounds": [
+      [
+        31.52,
+        130.57
+      ],
+      [
+        31.65,
+        130.73
+      ]
+    ]
+  },
+  {
+    "date": "2026-01-16",
+    "dateTo": "2026-01-30",
+    "pairLabel": "2026-01-16 〜 2026-01-30",
+    "status": "pending",
+    "track": "p21"
   }
 ]

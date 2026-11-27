@@ -176,6 +176,13 @@ body {
 .legend-bar.grayscale {
   background: linear-gradient(90deg, #111111, #ffffff);
 }
+/* 2026-11-24: 変動量（青＝遠ざかる、白＝0、赤＝近づく）と干渉縞（色1周）の見本 */
+.legend-bar.diverging {
+  background: linear-gradient(90deg, #053061, #4393c3, #f7f7f7, #d6604d, #67001f);
+}
+.legend-bar.cyclic {
+  background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+}
 
 .map-caption { font-size: 0.72rem; color: var(--text-muted); margin: 8px 0 0; }
 
@@ -206,7 +213,8 @@ body {
 .stat-desc { font-size: 0.72rem; color: var(--text-muted); }
 
 .trend-block { margin: 14px 0; }
-.trend-chart { height: 60px; }
+.trend-chart { min-height: 60px; }
+.trend-note { font-size: 0.68rem; color: var(--text-muted); margin: 4px 0 0; line-height: 1.5; }
 .trend-empty { font-size: 0.72rem; color: var(--text-muted); }
 
 .result-summary { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
