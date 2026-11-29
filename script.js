@@ -290,3 +290,36 @@ fetch('data/analyses.json')
     resultSummary.textContent = 'データの読み込みに失敗しました。ローカルサーバー経由で開いていますか？（docs/公開手順ガイド.md参照）';
     console.error(err);
   });
+
+// ---- 2026-11-29: 降灰の可能性レイヤー（コヒーレンス低下・試作） ----
+// 「可能性：中／高」の場所だけを塗った透明な画像（コヒーレンスの数値は含まない）。日付の選択とは独立して表示する。
+let ashOverlay = null;
+const ashPoints = L.layerGroup();
+const ashBlock = document.getElementById('ashBlock');
+const ashToggle = document.getElementById('layerAsh');
+const escapeHtml = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+fetch('data/ash.json').then(r => r.json()).then(ash => {
+  ashOverlay = L.imageOverlay(ash.imageUrl, ash.imageBounds, { opacity: 1 });
+  (ash.points || []).forEach(p => {
+    const icon = L.divIcon({ className: 'ash-point', html: '△', iconSize: [18, 18] });
+    L.marker([p.lat, p.lng], { icon })
+      .bindPopup(`<strong>${escapeHtml(p.name)}</strong><br>降灰量 ${escapeHtml(p.amount)}<br>採取 ${escapeHtml(p.sampled)}`)
+      .addTo(ashPoints);
+  });
+  document.getElementById('ashPeriod').textContent = `${ash.event}／${ash.period}`;
+  document.getElementById('ashLegend').innerHTML = (ash.legend || [])
+    .map(l => `<span class="ash-swatch ${l.level}"></span><span>${escapeHtml(l.label)}</span>`).join('<br>');
+  document.getElementById('ashCan').innerHTML = (ash.canSay || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  document.getElementById('ashCannot').innerHTML = (ash.cannotSay || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  document.getElementById('ashFuture').textContent = ash.future || '';
+  document.getElementById('ashSource').textContent = ash.pointsSource || '';
+}).catch(() => { ashToggle.disabled = true; ashToggle.parentElement.title = '降灰のデータを読み込めませんでした'; });
+
+ashToggle.addEventListener('change', (e) => {
+  if (!ashOverlay) return;
+  const on = e.target.checked;
+  if (on) { ashOverlay.addTo(map); ashPoints.addTo(map); ashOverlay.bringToFront(); }
+  else { map.removeLayer(ashOverlay); map.removeLayer(ashPoints); }
+  ashBlock.hidden = !on;
+});

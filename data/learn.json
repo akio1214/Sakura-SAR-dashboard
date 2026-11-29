@@ -1,0 +1,372 @@
+{
+  "updated": "2026-11-29",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "衛星データってなに？",
+      "level": "きほん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "宇宙から地球を観測したデータのことで、「光で撮る」光学衛星と「電波で撮る」レーダー衛星の2種類があります。",
+      "figure": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"光学衛星とレーダー衛星の違い\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\">\n<circle cx=\"30\" cy=\"30\" r=\"12\" stroke=\"#e0a020\" fill=\"#f6d36b\"/><rect x=\"120\" y=\"14\" width=\"34\" height=\"16\" rx=\"3\"/><line x1=\"40\" y1=\"40\" x2=\"85\" y2=\"130\" stroke=\"#e0a020\"/><line x1=\"85\" y1=\"130\" x2=\"134\" y2=\"32\" stroke=\"#e0a020\" stroke-dasharray=\"4 3\"/>\n<rect x=\"250\" y=\"14\" width=\"34\" height=\"16\" rx=\"3\"/><path d=\"M262 32 L240 130\" stroke=\"#3a7bd5\"/><path d=\"M246 130 L270 32\" stroke=\"#3a7bd5\" stroke-dasharray=\"4 3\"/>\n<ellipse cx=\"255\" cy=\"80\" rx=\"34\" ry=\"14\" fill=\"#dfe6ee\" stroke=\"#9aa\"/><line x1=\"10\" y1=\"132\" x2=\"330\" y2=\"132\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"30\" y=\"152\">光学：太陽の光を撮る</text><text x=\"30\" y=\"166\">（雲・夜は苦手）</text><text x=\"196\" y=\"152\">レーダー：電波を出す</text><text x=\"196\" y=\"166\">（雲・夜でも撮れる）</text><text x=\"236\" y=\"84\">雲</text></g></svg>",
+      "body": [
+        "光学衛星は、太陽の光が地面ではね返ったものを、カメラのように撮ります。人の目で見た景色に近く分かりやすい一方、雲があると地面が見えず、夜は撮れません。",
+        "レーダー衛星は、衛星が自分で電波を出し、はね返ってきた電波を受け取って画像にします。電波は雲を通り抜けるので、曇りでも夜でも撮れます。そのかわり画像は白黒で、読み取るには少し慣れが必要です。",
+        "桜島は噴煙や雲がかかる日が多いので、天気に左右されにくいレーダー衛星が向いています。このダッシュボードの地面の動きは、すべてレーダー衛星「だいち2号」のデータから作っています。",
+        "光学衛星も、植物の元気さ（NDVI）や、灰で地面の色が変わったかを見るのに役立ちます。2つを組み合わせると、分かることが増えます。"
+      ],
+      "sakurajima": {
+        "text": "光学衛星で桜島を見てみる（L8へ）",
+        "openLesson": "L8"
+      },
+      "links": [
+        {
+          "label": "Copernicus Browser",
+          "url": "https://browser.dataspace.copernicus.eu/"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "L2",
+      "title": "SAR（合成開口レーダー）のしくみ",
+      "level": "きほん",
+      "minutes": 4,
+      "status": "published",
+      "oneLine": "衛星が自分で電波を出して地面を撮るレーダーです。使う電波の長さ（波長）で、得意なものが変わります。",
+      "figure": "<svg viewBox=\"0 0 370 160\" role=\"img\" aria-label=\"Xバンド・Cバンド・Lバンドの波長の違い\"><g fill=\"none\" stroke-width=\"1.6\">\n<path d=\"M10 30 q6 -10 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0\" stroke=\"#c0392b\"/>\n<path d=\"M10 75 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0\" stroke=\"#e08a1e\"/>\n<path d=\"M10 120 q30 -22 60 0 t60 0\" stroke=\"#2e7d32\"/></g>\n<g fill=\"#3c8d40\" opacity=\"0.5\"><ellipse cx=\"234\" cy=\"30\" rx=\"16\" ry=\"9\"/><ellipse cx=\"234\" cy=\"75\" rx=\"16\" ry=\"9\"/><ellipse cx=\"234\" cy=\"120\" rx=\"16\" ry=\"9\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"140\" y=\"34\">X 約3cm</text><text x=\"140\" y=\"79\">C 約5.6cm</text><text x=\"140\" y=\"124\">L 約24cm</text>\n<text x=\"256\" y=\"34\">葉ではね返る</text><text x=\"256\" y=\"79\">一部がはね返る</text><text x=\"256\" y=\"124\">葉をすり抜け地面へ</text><text x=\"10\" y=\"152\">波が長いほど、植物の下の地面まで届きやすい</text></g></svg>",
+      "body": [
+        "SAR（サー）は「合成開口レーダー」の略です。衛星は進みながら何度も電波を出して受け取り、それを計算でつなぎ合わせます。こうすることで、とても大きなアンテナを使ったときのような細かい画像が作れます。",
+        "使う電波の長さで、主に3種類に分かれます。Xバンド（約3cm、ASNARO-2など）は細かく写せますが、木の葉で電波がはね返りやすくなります。Cバンド（約5.6cm、Sentinel-1）はその中間です。Lバンド（約24cm、だいち2号・だいち4号）は波が長く、葉や枝をすり抜けて地面まで届きやすいのが特徴です。",
+        "Sakura-SARでは、はじめに無料のSentinel-1（Cバンド）で解析しましたが、植物の多い桜島ではノイズが多く、地面の動きをうまく取り出せませんでした。そこで、Tellusの開発環境を使って、Lバンドのだいち2号に切り替えました。",
+        "どの衛星が良いかは、見たいものの大きさや、変化の速さで決まります。高くて細かいデータが、いつも正解とは限りません。"
+      ],
+      "sakurajima": {
+        "text": "だいち2号の結果を地図で見る",
+        "openPair": "2025-05-09",
+        "layer": "displacement"
+      },
+      "links": [
+        {
+          "label": "JAXA だいち4号 プレスキット（PDF）",
+          "url": "https://www.satnavi.jaxa.jp/files/project/alos4/data/ALOS-4_PressKit.pdf"
+        }
+      ],
+      "sources": [
+        "Sentinel-1の波長：Copernicus Land Monitoring Service",
+        "ASNARO-2：NEC",
+        "だいち2号・4号：JAXA、内閣府資料"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "InSAR（干渉SAR）と干渉縞の読み方",
+      "level": "きほん",
+      "minutes": 5,
+      "status": "published",
+      "oneLine": "同じ場所を2回撮ったレーダーの「波のずれ」から、地面がどれだけ動いたかを測る方法です。",
+      "figure": "<svg viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"2回の撮影の波のずれから地面の動きを測るしくみ\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\">\n<rect x=\"40\" y=\"12\" width=\"34\" height=\"14\" rx=\"3\"/><rect x=\"250\" y=\"12\" width=\"34\" height=\"14\" rx=\"3\"/>\n<path d=\"M57 28 L120 120\" stroke=\"#3a7bd5\"/><path d=\"M267 28 L210 112\" stroke=\"#c0392b\"/>\n<path d=\"M10 124 L110 124 Q165 104 220 124 L330 124\"/><path d=\"M110 124 Q165 124 220 124\" stroke-dasharray=\"3 3\" opacity=\"0.5\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"30\" y=\"44\">1回目</text><text x=\"276\" y=\"44\">2回目</text><text x=\"276\" y=\"58\">（数週間後）</text><text x=\"140\" y=\"100\">盛り上がると</text><text x=\"128\" y=\"146\">衛星までの距離が変わり、</text><text x=\"112\" y=\"162\">電波の波の位置（位相）がずれる</text></g></svg>",
+      "body": [
+        "レーダーの電波は、山と谷がくり返す「波」です。同じ場所を同じ軌道から日をあけて2回撮ると、地面が動いていなければ波の位置（位相）はそろい、動いていればずれます。このずれを地図にしたものが「干渉縞（かんしょうじま）」です。",
+        "干渉縞の色が1周（虹色がひとめぐり）すると、衛星から見て地面が近づいた、または遠ざかった量は、電波の波長の半分です。だいち2号（Lバンド）では、1周が約11.9cmにあたります。縞がたくさん並んでいるほど、大きく動いています。",
+        "縞を数えて「何cm動いたか」の地図に直したものが「変動量」です。地図の下にある「干渉縞（ラップ）」と「変動量（アンラップ）」のボタンで切り替えられます。",
+        "測れるのは、衛星の方向に近づいたか、遠ざかったかだけです。真上や真横の動きを、そのまま測っているわけではありません。",
+        "Sakura-SARでは、国土地理院が公開している干渉縞（正解データ）と自分の結果を並べ、正解のある8組すべてで同じ形になることを確かめてから、変動量を載せています。"
+      ],
+      "sakurajima": {
+        "text": "2015年8月の山体膨張の干渉縞を見る",
+        "openPair": "2015-08-10",
+        "layer": "phase"
+      },
+      "links": [
+        {
+          "label": "国土地理院 地理院地図",
+          "url": "https://maps.gsi.go.jp/"
+        }
+      ],
+      "sources": [
+        "だいち2号の縞1周の量：Sakura-SARの解析設定（PALSAR-2、Lバンド）"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "コヒーレンスと「信頼度」",
+      "level": "きほん",
+      "minutes": 4,
+      "status": "published",
+      "oneLine": "2回の撮影がどれだけ「似ているか」を0〜1で表した数です。低い所は、測った値が当てになりません。",
+      "figure": "<svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"コヒーレンスが高い場所と低い場所\"><g stroke=\"currentColor\" stroke-width=\"0.6\">\n<rect x=\"20\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"20\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"20\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"20\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"34\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"34\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"34\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"34\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"48\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"48\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"48\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"48\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"62\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"62\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"62\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"62\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"90\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"90\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"90\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"90\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"104\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"104\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"104\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"104\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"118\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"118\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"118\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"118\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"132\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"132\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"132\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"132\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"190\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"190\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"190\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"190\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"204\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"204\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"204\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"204\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"218\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"218\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"218\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"218\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"232\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"232\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"232\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"232\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"260\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"260\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"260\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"260\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"274\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"274\" y=\"34\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"274\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"274\" y=\"62\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"288\" y=\"20\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"288\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"288\" y=\"48\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"288\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"302\" y=\"20\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/><rect x=\"302\" y=\"34\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"302\" y=\"48\" width=\"12\" height=\"12\" fill=\"#c9ced4\"/><rect x=\"302\" y=\"62\" width=\"12\" height=\"12\" fill=\"#8a8f96\"/></g>\n<g font-size=\"11\" fill=\"currentColor\"><text x=\"20\" y=\"100\">1回目</text><text x=\"90\" y=\"100\">2回目</text><text x=\"20\" y=\"118\">そっくり → 1に近い（高い）</text>\n<text x=\"190\" y=\"100\">1回目</text><text x=\"260\" y=\"100\">2回目</text><text x=\"190\" y=\"118\">別物 → 0に近い（低い）</text><text x=\"190\" y=\"136\">（森・海・灰が積もった所）</text></g></svg>",
+      "body": [
+        "コヒーレンスは、2回の撮影で、同じ場所の電波のはね返り方がどれだけ似ているかを表します。1に近いほどよく似ていて、0に近いほど別物になっています。",
+        "岩や建物のように変わらない場所は高くなります。海や、葉が揺れたり育ったりする森、雪や灰が積もった場所は低くなります。",
+        "このダッシュボードの「信頼度」は、島の陸地のうち、地面の動きを測れた画素の割合です（高：70%以上、中：40〜70%、低：40%未満）。信頼度が低い組の数字は、参考程度に見てください。",
+        "逆に、「急にコヒーレンスが下がった場所」は、地表の様子が変わった印になります。この性質を使ったのが「降灰の可能性」レイヤーです。2025年11月16日の爆発のあと、灰が流れた北〜北東の斜面で、まとまって下がっていました。"
+      ],
+      "sakurajima": {
+        "text": "「降灰の可能性」レイヤーを見る",
+        "layer": "ash"
+      },
+      "links": [],
+      "sources": [
+        "降灰の観測値：鹿児島地方気象台採取、産業技術総合研究所の報告（2025年11月21日）"
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "PS-InSARとは",
+      "level": "はってん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "何十回もの撮影から、いつも安定している点だけを選び、ゆっくりした動きを追いかける方法です。",
+      "figure": "",
+      "body": [
+        "ふつうのInSARは2回の撮影を比べますが、PS-InSAR（永久散乱体干渉法）は、同じ軌道から何十回も撮った画像を使います。",
+        "その中から、建物の角や岩のように、いつ撮っても電波のはね返り方が変わらない点（PS点）だけを選び、その点の動きを年単位で追いかけます。点で測るので、面ではなく点描画のような地図になります。",
+        "植物の多い場所や、灰が積もって地表が変わった場所では、安定した点が消えてしまいます。「点が消えたこと自体が、地表が変わった手がかりになる」という見方もあります。",
+        "今のSakura-SARは、組ごとに2回の撮影を比べる方法で、PS-InSARはまだ行っていません。同じ軌道の撮影を十分な数そろえられれば、次の段階で試したい方法です。"
+      ],
+      "sakurajima": null,
+      "links": [],
+      "sources": []
+    },
+    {
+      "id": "L6",
+      "title": "光学センサーで火山灰を見る",
+      "level": "はってん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "火山灰に多いガラス（ケイ酸塩）は、熱赤外の8〜12μmの範囲に特徴があり、灰を見分ける手がかりになります。",
+      "figure": "",
+      "body": [
+        "光学衛星には、目に見える光のほかに、熱赤外（物が出している熱の光）を測るセンサーもあります。火山灰に多いガラス（ケイ酸塩）は、熱赤外の8〜12μm（マイクロメートル）のあたりで、特有の性質を示します。",
+        "この範囲を細かく測れたのが、NASAの衛星Terraに載っているASTERの熱赤外センサー（90m、5つの帯域）です。ただし、電力の不足のため、2026年1月16日に永久に停止しました。",
+        "Sakura-SARでは、2025年11月16日の爆発の前後をASTERで比べようとしましたが、爆発のあとに桜島の撮影がなく、確かめられませんでした。光学衛星Sentinel-2でも比べましたが、空中を流れる噴煙のもやと、地面に積もった灰を区別できませんでした。",
+        "噴煙のない晴れた日の画像や、Landsatの熱赤外など、別の方法を今後の課題にしています。"
+      ],
+      "sakurajima": {
+        "text": "レーダーで見た「降灰の可能性」と比べる",
+        "layer": "ash"
+      },
+      "links": [
+        {
+          "label": "NASA：ASTER熱赤外センサーの停止について（英語）",
+          "url": "https://www.earthdata.nasa.gov/data/alerts-outages/terra-asters-tir-instrument-permanently-turned-off-vnir-data-collection-resumes"
+        }
+      ],
+      "sources": [
+        "NASA Earthdata",
+        "Williams & Ramsey (2019) Remote Sensing 11, 2318"
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "衛星図鑑",
+      "level": "きほん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "このダッシュボードに関わる衛星を紹介します。鹿児島から打ち上がった衛星もあります。",
+      "figure": "",
+      "body": [
+        "衛星ごとに、使うセンサーや得意なことが違います。目的に合わせて選んだり、組み合わせたりして使います。"
+      ],
+      "cards": [
+        {
+          "name": "Sentinel-1",
+          "agency": "欧州（ESA・Copernicus）",
+          "sensor": "Cバンドのレーダー（波長 約5.6cm）",
+          "spec": "1A：2014年、1C：2024年12月、1D：2025年11月4日に打ち上げ",
+          "note": "データは無料。Sakura-SARが最初に試した衛星。植物の多い所では干渉が崩れやすい。"
+        },
+        {
+          "name": "だいち2号（ALOS-2）",
+          "agency": "JAXA",
+          "sensor": "Lバンドのレーダー（PALSAR-2）",
+          "spec": "分解能 3m、観測幅 50km／2014年打ち上げ",
+          "note": "今のダッシュボードの主なデータ。"
+        },
+        {
+          "name": "だいち4号（ALOS-4）",
+          "agency": "JAXA",
+          "sensor": "Lバンドのレーダー（PALSAR-3）",
+          "spec": "分解能 3m、観測幅 200km／2024年7月1日、H3ロケット3号機で種子島から打ち上げ",
+          "note": "だいち2号の後継。将来の主なデータの候補。"
+        },
+        {
+          "name": "ASNARO-1",
+          "agency": "NEC",
+          "sensor": "光学",
+          "spec": "分解能 0.5m以下／2014年11月6日打ち上げ",
+          "note": "建物まで見分けられる細かさ。データは有料。"
+        },
+        {
+          "name": "ASNARO-2",
+          "agency": "NEC",
+          "sensor": "Xバンドのレーダー",
+          "spec": "分解能 約1m、観測幅 約10km／2018年1月18日、イプシロンロケット3号機で内之浦から打ち上げ",
+          "note": "鹿児島から打ち上がった衛星。Tellusで買えるデータは画像の明るさだけで、InSARには使えなかった。"
+        },
+        {
+          "name": "Landsat 8・9",
+          "agency": "NASA・USGS（アメリカ）",
+          "sensor": "光学＋熱赤外",
+          "spec": "分解能 30m（熱赤外は100m）",
+          "note": "データは無料。地表の温度も分かる。降灰の検証の候補。"
+        }
+      ],
+      "sakurajima": null,
+      "links": [
+        {
+          "label": "NEC ASNARO-2 打ち上げのお知らせ",
+          "url": "https://jpn.nec.com/press/201801/20180118_01.html"
+        },
+        {
+          "label": "JAXA だいち4号 プレスキット（PDF）",
+          "url": "https://www.satnavi.jaxa.jp/files/project/alos4/data/ALOS-4_PressKit.pdf"
+        }
+      ],
+      "sources": [
+        "ESA・Copernicus",
+        "JAXA",
+        "NEC",
+        "NASA",
+        "内閣府 宇宙政策委員会 資料"
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "やってみよう：Copernicus Browserで桜島を見る",
+      "level": "やってみよう",
+      "minutes": 10,
+      "status": "published",
+      "oneLine": "無料の登録だけで、最近の桜島の衛星画像を自分で見られます。",
+      "figure": "",
+      "body": [
+        "スマホでもパソコンでもできます。噴火の前後を見比べてみましょう。"
+      ],
+      "steps": [
+        "Copernicus Browser を開き、右上からアカウントを作ってログインします（無料）。",
+        "右上の検索欄に「Sakurajima」と入れて、桜島へ移動します。",
+        "左のデータの種類で「Sentinel-2 L2A」を選び、「True color」を選びます。ふだんの写真に近い色で見られます。",
+        "左上の日付を切り替えて、雲の量（%）が少ない日を探します。",
+        "「NDVI」を選ぶと、植物が元気な所ほど濃い緑で表示されます。",
+        "「Compare」（比べる）を使うと、2つの日付を左右に並べて見比べられます。"
+      ],
+      "tip": "雲の影や、空中を流れる噴煙のもやは、地面が変わったように見えることがあります。地面の変化かどうかは、何日分か見比べて判断しましょう。",
+      "sakurajima": null,
+      "links": [
+        {
+          "label": "Copernicus Browser",
+          "url": "https://browser.dataspace.copernicus.eu/"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "L9",
+      "title": "衛星データの入手先",
+      "level": "はってん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "無料で使えるデータも多くあります。目的に合わせて入手先を選びます。",
+      "figure": "",
+      "body": [
+        "Copernicus Browser（無料）：欧州のSentinelシリーズの画像を、ブラウザで見たりダウンロードしたりできます。",
+        "Tellus（テルース）：政府の衛星データなどを扱うプラットフォームです。Sakura-SARは、Tellusの開発環境でだいち2号のデータを解析しました。",
+        "株式会社パスコ、一般財団法人リモート・センシング技術センター（RESTEC）：JAXAの衛星データを正式に配布している会社・団体です。だいち2号のデータを買うこともできます。Sakura-SARが問い合わせた時点（2026年11月）では、どちらも1シーンあたり約8万円（税抜き）でした（データの種類や条件によって変わります）。",
+        "国土地理院：だいち2号のSAR干渉解析の結果を公開しています。Sakura-SARでは、答え合わせの正解データとして使っています。",
+        "NASA Earthdata（無料登録）：LandsatやASTERなど、アメリカの衛星データを検索・ダウンロードできます。",
+        "JAXA：だいち2号などのデータを扱っています。研究者向けに、共同研究の枠組み（PI）でデータを使う方法もあります。"
+      ],
+      "sakurajima": null,
+      "links": [
+        {
+          "label": "Copernicus Browser",
+          "url": "https://browser.dataspace.copernicus.eu/"
+        },
+        {
+          "label": "Tellus",
+          "url": "https://www.tellusxdp.com/"
+        },
+        {
+          "label": "国土地理院 地理院地図",
+          "url": "https://maps.gsi.go.jp/"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "L10",
+      "title": "このダッシュボードで分からないこと",
+      "level": "きほん",
+      "minutes": 3,
+      "status": "published",
+      "oneLine": "噴火の予知や予報ではありません。分かることと分からないことを知って使いましょう。",
+      "figure": "",
+      "body": [
+        "噴火の予知・予報ではありません。噴火警戒レベルや避難の情報は、必ず気象庁や鹿児島市の発表を確認してください。",
+        "衛星が撮った2つの日の「差」を見ているので、その間に起きた変化の順番や、いつ起きたかまでは分かりません。",
+        "測れるのは、衛星から見た向き（視線方向）の動きだけです。",
+        "動いていないはずの場所でも、組によって約1〜3cmの見かけの動きが出ます（各組の「誤差の目安」）。これより小さい変化は誤差の範囲です。空気中の水蒸気でも、見かけの変化が出ることがあります。",
+        "「降灰の可能性」レイヤーは、灰が積もった可能性がある場所を示すもので、灰の量や厚さは表しません。"
+      ],
+      "sakurajima": null,
+      "links": [
+        {
+          "label": "気象庁",
+          "url": "https://www.jma.go.jp/"
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "光学衛星",
+      "text": "太陽の光が地面ではね返ったものを、カメラのように撮る衛星。雲や夜は苦手。"
+    },
+    {
+      "term": "SAR",
+      "text": "合成開口レーダー。衛星が自分で電波を出して地面を撮る。雲や夜でも撮れる。"
+    },
+    {
+      "term": "InSAR",
+      "text": "干渉SAR。同じ場所を2回撮ったレーダーの波のずれから、地面の動きを測る方法。"
+    },
+    {
+      "term": "干渉縞",
+      "text": "2回の撮影の波のずれを色で表した縞模様。だいち2号では1周が約11.9cm。"
+    },
+    {
+      "term": "位相",
+      "text": "波のどの位置（山か谷か）にいるかを表すもの。"
+    },
+    {
+      "term": "波長",
+      "text": "波の山から次の山までの長さ。レーダーではX・C・Lバンドなどに分けられる。"
+    },
+    {
+      "term": "コヒーレンス",
+      "text": "2回の撮影がどれだけ似ているかを0〜1で表した数。低い所は測った値が当てにならない。"
+    },
+    {
+      "term": "視線方向",
+      "text": "衛星から地面を見た向き。InSARはこの向きの動きだけを測る。"
+    },
+    {
+      "term": "NDVI",
+      "text": "植物の元気さを表す指標。赤い光と近赤外の光の差から計算する。"
+    },
+    {
+      "term": "熱赤外",
+      "text": "物が出している熱の光。地表の温度や、火山灰の性質を調べるのに使う。"
+    },
+    {
+      "term": "PS点",
+      "text": "いつ撮っても電波のはね返り方が変わらない、安定した点（建物の角や岩など）。"
+    },
+    {
+      "term": "分解能",
+      "text": "どれだけ細かく見分けられるか。3mなら、約3m四方を1つの点として写す。"
+    }
+  ]
+}

@@ -16,6 +16,10 @@
         <p class="subtitle">Sakura-SAR・InSAR変動モニタリング（プロトタイプ）</p>
       </div>
     </div>
+    <nav class="view-tabs" role="tablist" aria-label="画面の切り替え">
+      <button id="tabMap" class="view-tab selected" role="tab" aria-selected="true">地図</button>
+      <button id="tabLearn" class="view-tab" role="tab" aria-selected="false">まなぶ</button>
+    </nav>
     <div class="mode-switch" role="group" aria-label="表示モード切替">
       <button id="lightModeBtn" class="mode-btn selected">&#9728; ホワイト</button>
       <button id="darkModeBtn" class="mode-btn">&#9789; ダーク</button>
@@ -26,7 +30,7 @@
     ※ これはプロトタイプです。変動の画像と数値は、だいち2号（ALOS-2）の実際の解析結果です。避難港・文化財のピンは代表2か所のみ実際の座標です。
   </div>
 
-  <main class="app-main">
+  <main class="app-main" id="mapView">
     <aside class="control-panel">
       <section class="control-block">
         <h2>解析日を選択</h2>
@@ -35,10 +39,24 @@
       </section>
 
       <section class="control-block">
-        <h2>表示レイヤー</h2>
+        <h2>表示レイヤー<button class="help-btn" data-lesson="L3" aria-label="地盤変動の見方の解説を開く">?</button></h2>
         <label class="layer-toggle"><input type="checkbox" id="layerInsar" checked> 地盤変動（InSAR）</label>
         <label class="layer-toggle"><input type="checkbox" id="layerPort" checked> 避難港</label>
         <label class="layer-toggle"><input type="checkbox" id="layerHeritage" checked> 文化財</label>
+        <label class="layer-toggle"><input type="checkbox" id="layerAsh"> 降灰の可能性（試作）</label>
+      </section>
+
+      <section class="control-block ash-block" id="ashBlock" hidden>
+        <h2>降灰の可能性（試作）<button class="help-btn" data-lesson="L4" aria-label="コヒーレンスの解説を開く">?</button></h2>
+        <p class="control-hint" id="ashPeriod"></p>
+        <div class="ash-legend" id="ashLegend"></div>
+        <details class="ash-details">
+          <summary>この地図で言えること・言えないこと</summary>
+          <p class="ash-h">言えること</p><ul id="ashCan"></ul>
+          <p class="ash-h">言えないこと</p><ul id="ashCannot"></ul>
+          <p class="control-hint" id="ashFuture"></p>
+        </details>
+        <p class="control-hint">△は灰を採った場所（<span id="ashSource"></span>）。これは「これから降る」予報ではなく、降った後の地表の変化です。</p>
       </section>
 
       <section class="control-block">
@@ -69,6 +87,7 @@
         <div class="badges">
           <span id="alertBadge" class="badge badge-neutral">-</span>
           <span id="confidenceBadge" class="badge badge-neutral">-</span>
+          <button class="help-btn" data-lesson="L4" aria-label="信頼度の解説を開く">?</button>
         </div>
       </div>
 
@@ -88,11 +107,14 @@
     </section>
   </main>
 
+  <section class="learn-view" id="learnView" hidden></section>
+
   <footer class="app-footer">
     <p>Sakura-SAR / ISHIN2026 鹿児島版AKATSUKIプロジェクト（プロトタイプ）</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
+  <script src="learn.js"></script>
 </body>
 </html>

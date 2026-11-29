@@ -103,3 +103,5 @@ push後1〜2分でGitHub Pagesに反映される。GitHubの認証はHTTPS+個�
 3. v1プロトタイプ実装・GitHub Pages公開まで完了(SSH認証エラーをHTTPS+PATで解決)。
 4. ユーザーがUIモックアップ画像(`design/mockup.png`)を提供。スコープ境界(レポート出力・色弱配色は対応しない、共有ボタン(URLコピーのみ)は対応する)を確認の上、モックアップに近い形でUIを全面的に作り直した(v2、現在ローカルに未コミット)。
 5. ユーザーがClaude Codeでの継続作業を希望。このメモを作成して引き継ぎ。
+6. 2026-11-29：スコープ拡大（ユーザー合意済み）として「降灰の可能性（試作）」レイヤーを追加。`data/ash.json` に画像・範囲・2港の降灰量・言えること／言えないことを持たせ、`script.js` 末尾で読み込む。画像は「可能性：中／高」だけを塗った透明PNG（コヒーレンスの数値は含まない。Tellusの「物理量を持たない結果は公開可」の回答に基づきユーザーが公開を判断）。画像の作り方は `Tellus_CUI\scripts\export_ash_overlay.py`。続いて教材「まなぶ」タブを追加予定（仕様書 https://claude.ai/artifact/6pHy2zUBZNngFetHbki4xp ）。
+7. 2026-11-29：スコープ拡大（ユーザー合意済み）として「まなぶ」タブ（教材10本＋用語集）を追加。文章・図（SVG）はすべて `data/learn.json`、表示は `learn.js`、見た目は `style.css` 末尾。URLの `#learn` / `#learn/L3` / `#map` で画面を切り替える。各所の「?」ボタン（`.help-btn`、`data-lesson`）から該当レッスンへ飛べる。レッスンの「地図で確かめる」ボタンは `sakurajima.openPair`（日付）・`layer`（phase / displacement / ash）・`openLesson` で動作を指定する。
