@@ -303,3 +303,39 @@ body {
   .glossary-row { grid-template-columns: 1fr; gap: 2px; }
   .learn-wrap { padding: 14px; }
 }
+
+/* 2026-11-29: スマホ（幅960px以下）の並び。解析日と表示レイヤーを地図の上に、注意書きをいちばん下に */
+@media (max-width: 960px) {
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  .app-header { order: 1; }
+  .app-main, .learn-view { order: 2; }
+  .banner { order: 3; margin: 0 14px; border-radius: 8px; }
+  .app-footer { order: 4; }
+  .app-main {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);   /* 横スクロールの日付が画面幅を押し広げないように */
+    grid-template-areas: "date" "layers" "map" "summary" "ash" "data";
+  }
+  .control-block, .map-panel, .summary-panel { min-width: 0; }
+  .control-panel { display: contents; }
+  .cb-date { grid-area: date; }
+  .cb-layers { grid-area: layers; }
+  .ash-block { grid-area: ash; }
+  .cb-data { grid-area: data; }
+  .control-block { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .control-block h2 { margin-bottom: 6px; }
+  .cb-date .control-hint { display: none; }
+  .date-selector { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .date-chip { flex: 0 0 auto; }
+  .cb-layers .layer-toggle { display: inline-flex; margin: 0 12px 4px 0; }
+  #map { height: 380px; }
+}
+
+/* 2026-11-29: 指で操作する画面で、1本指で地図に触れたときの案内 */
+.map-gesture-hint {
+  position: absolute; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 0.95rem; font-weight: bold;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none;
+}
+.map-gesture-hint.show { opacity: 1; }

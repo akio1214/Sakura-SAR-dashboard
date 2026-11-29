@@ -32,13 +32,13 @@
 
   <main class="app-main" id="mapView">
     <aside class="control-panel">
-      <section class="control-block">
+      <section class="control-block cb-date">
         <h2>解析日を選択</h2>
         <p class="control-hint">未解析の期間は「準備中」と表示されます</p>
         <div class="date-selector" id="dateSelector"></div>
       </section>
 
-      <section class="control-block">
+      <section class="control-block cb-layers">
         <h2>表示レイヤー<button class="help-btn" data-lesson="L3" aria-label="地盤変動の見方の解説を開く">?</button></h2>
         <label class="layer-toggle"><input type="checkbox" id="layerInsar" checked> 地盤変動（InSAR）</label>
         <label class="layer-toggle"><input type="checkbox" id="layerPort" checked> 避難港</label>
@@ -59,7 +59,7 @@
         <p class="control-hint">△は灰を採った場所（<span id="ashSource"></span>）。これは「これから降る」予報ではなく、降った後の地表の変化です。</p>
       </section>
 
-      <section class="control-block">
+      <section class="control-block cb-data">
         <h2>対象データ</h2>
         <dl class="meta-list">
           <div><dt>観測衛星</dt><dd>だいち2号（ALOS-2）PALSAR-2（Lバンド）</dd></div>

@@ -323,3 +323,24 @@ ashToggle.addEventListener('change', (e) => {
   else { map.removeLayer(ashOverlay); map.removeLayer(ashPoints); }
   ashBlock.hidden = !on;
 });
+
+// ---- 2026-11-29: スマホなど指で操作する画面では「1本指＝ページのスクロール、2本指＝地図の操作」にする ----
+// 1本指で地図をなぞってもページが下に流れる。地図は2本指で動かす・つまんで拡大（Googleマップの埋め込みと同じ動き）。
+// マウスで操作するPCには影響しない。
+if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+  map.dragging.disable();   // 1本指のドラッグを地図で使わない → ブラウザのスクロールになる（2本指の移動・拡大は残る）
+  const hint = document.createElement('div');
+  hint.className = 'map-gesture-hint';
+  hint.textContent = '地図は2本指で動かせます';
+  map.getContainer().appendChild(hint);
+  let hintTimer = null;
+  map.getContainer().addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      hint.classList.add('show');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => hint.classList.remove('show'), 1200);
+    } else {
+      hint.classList.remove('show');
+    }
+  }, { passive: true });
+}
