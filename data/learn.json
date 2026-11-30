@@ -164,7 +164,7 @@
       "level": "きほん",
       "minutes": 3,
       "status": "published",
-      "oneLine": "このダッシュボードに関わる衛星を紹介します。鹿児島から打ち上がった衛星もあります。",
+      "oneLine": "このダッシュボードに関わる衛星を紹介します。だいち2号・4号は種子島から、ASNARO-2は内之浦から、鹿児島で打ち上がりました。",
       "figure": "",
       "body": [
         "衛星ごとに、使うセンサーや得意なことが違います。目的に合わせて選んだり、組み合わせたりして使います。"
@@ -175,42 +175,85 @@
           "agency": "欧州（ESA・Copernicus）",
           "sensor": "Cバンドのレーダー（波長 約5.6cm）",
           "spec": "1A：2014年、1C：2024年12月、1D：2025年11月4日に打ち上げ",
-          "note": "データは無料。Sakura-SARが最初に試した衛星。植物の多い所では干渉が崩れやすい。"
+          "note": "データは無料。Sakura-SARが最初に試した衛星。植物の多い所では干渉が崩れやすい。",
+          "photo": {
+            "src": "data/images/learn/sentinel1.jpg",
+            "alt": "Sentinel-1の想像図",
+            "credit": "©ESA（教育目的での利用）",
+            "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/introducing-the-sentinel-1-mission"
+          }
         },
         {
           "name": "だいち2号（ALOS-2）",
           "agency": "JAXA",
           "sensor": "Lバンドのレーダー（PALSAR-2）",
-          "spec": "分解能 3m、観測幅 50km／2014年打ち上げ",
-          "note": "今のダッシュボードの主なデータ。"
+          "spec": "分解能 3m、観測幅 50km／2014年5月24日、H-IIAロケット24号機で種子島から打ち上げ",
+          "note": "今のダッシュボードの主なデータ。鹿児島（種子島）から打ち上がった衛星。",
+          "photo": {
+            "src": "data/images/learn/alos2.jpg",
+            "alt": "だいち2号の想像図",
+            "credit": "提供：JAXA",
+            "sourceUrl": "https://www.jaxa.jp/projects/sat/alos2/index_j.html"
+          }
         },
         {
           "name": "だいち4号（ALOS-4）",
           "agency": "JAXA",
           "sensor": "Lバンドのレーダー（PALSAR-3）",
           "spec": "分解能 3m、観測幅 200km／2024年7月1日、H3ロケット3号機で種子島から打ち上げ",
-          "note": "だいち2号の後継。将来の主なデータの候補。"
+          "note": "だいち2号の後継。将来の主なデータの候補。",
+          "photo": {
+            "src": "data/images/learn/alos4.jpg",
+            "alt": "だいち4号の想像図",
+            "credit": "提供：JAXA",
+            "sourceUrl": "https://www.jaxa.jp/projects/sat/alos4/index_j.html"
+          }
         },
         {
           "name": "ASNARO-1",
           "agency": "NEC",
           "sensor": "光学",
-          "spec": "分解能 0.5m以下／2014年11月6日打ち上げ",
-          "note": "建物まで見分けられる細かさ。データは有料。"
+          "spec": "分解能 0.5m以下／2014年11月6日、ロシアのヤースヌイ基地からドニエプルロケットで打ち上げ",
+          "note": "ASNARO-2とは打ち上げ場所が違い、鹿児島からではない。建物まで見分けられる細かさ。データは有料。"
         },
         {
           "name": "ASNARO-2",
           "agency": "NEC",
           "sensor": "Xバンドのレーダー",
           "spec": "分解能 約1m、観測幅 約10km／2018年1月18日、イプシロンロケット3号機で内之浦から打ち上げ",
-          "note": "鹿児島から打ち上がった衛星。Tellusで買えるデータは画像の明るさだけで、InSARには使えなかった。"
+          "note": "鹿児島から打ち上がった衛星。Tellusで買えるデータは画像の明るさだけで、InSARには使えなかった。",
+          "photo": {
+            "src": "data/images/learn/epsilon3.jpg",
+            "alt": "発射台に立つイプシロンロケット",
+            "credit": "提供：JAXA",
+            "sourceUrl": "https://fanfun.jaxa.jp/countdown/epsilon3/ep3_anatomy.html"
+          }
         },
         {
-          "name": "Landsat 8・9",
+          "name": "Landsat 8",
           "agency": "NASA・USGS（アメリカ）",
           "sensor": "光学＋熱赤外",
-          "spec": "分解能 30m（熱赤外は100m）",
-          "note": "データは無料。地表の温度も分かる。降灰の検証の候補。"
+          "spec": "分解能 30m（熱赤外は100m）／2013年打ち上げ",
+          "note": "データは無料。地表の温度も分かる。降灰の検証の候補。",
+          "photo": {
+            "src": "data/images/learn/landsat8.jpg",
+            "alt": "Landsat 8の想像図（動画から切り出し）",
+            "credit": "NASA（パブリックドメイン）",
+            "sourceUrl": "https://assets.science.nasa.gov/content/dam/science/missions/landsat/2023/09/landsat8_flyby-1.mp4"
+          }
+        },
+        {
+          "name": "Landsat 9",
+          "agency": "NASA・USGS（アメリカ）",
+          "sensor": "光学＋熱赤外",
+          "spec": "分解能 30m（熱赤外は100m）／2021年9月27日打ち上げ",
+          "note": "データは無料。地表の温度も分かる。降灰の検証の候補。",
+          "photo": {
+            "src": "data/images/learn/landsat9.jpg",
+            "alt": "Landsat 9の想像図",
+            "credit": "NASA（パブリックドメイン）",
+            "sourceUrl": "https://science.nasa.gov/image-detail/amf-c3b2ddb5-cf2d-41b3-9510-6c131032c625/"
+          }
         }
       ],
       "sakurajima": null,
@@ -222,6 +265,10 @@
         {
           "label": "JAXA だいち4号 プレスキット（PDF）",
           "url": "https://www.satnavi.jaxa.jp/files/project/alos4/data/ALOS-4_PressKit.pdf"
+        },
+        {
+          "label": "JAXA だいち2号（ALOS-2）",
+          "url": "https://www.satnavi.jaxa.jp/ja/project/alos-2/"
         }
       ],
       "sources": [
@@ -229,7 +276,8 @@
         "JAXA",
         "NEC",
         "NASA",
-        "内閣府 宇宙政策委員会 資料"
+        "内閣府 宇宙政策委員会 資料",
+        "NASA（Landsatの画像はパブリックドメイン）"
       ]
     },
     {
@@ -317,6 +365,105 @@
         }
       ],
       "sources": []
+    },
+    {
+      "id": "L11",
+      "title": "鹿児島から宇宙へ：2つのロケット発射場",
+      "level": "きほん",
+      "minutes": 4,
+      "status": "published",
+      "oneLine": "日本の発射場は2つとも鹿児島県にあります。このダッシュボードで使う衛星も、ここから打ち上がりました。",
+      "figure": "",
+      "body": [
+        "日本で人工衛星を打ち上げている発射場は、肝付町の「内之浦宇宙空間観測所」と、南種子町の「種子島宇宙センター」の2つで、どちらも鹿児島県にあります。",
+        "内之浦は、山の斜面を削った台地にロケットの施設が並ぶ、世界でも珍しい発射場です。1970年に日本初の人工衛星「おおすみ」をここから打ち上げました。今は小型のイプシロンロケットを打ち上げています。",
+        "種子島宇宙センターは、日本最大のロケット発射場です。大型のH-IIAロケットやH3ロケットを打ち上げ、人工衛星打ち上げの中心になっています。",
+        "このダッシュボードの主なデータである「だいち2号」は種子島から、レーダー衛星「ASNARO-2」は内之浦から打ち上げられました。鹿児島から打ち上げた衛星が、宇宙から桜島を見ていることになります。",
+        "地図の「ロケット発射場」をオンにすると、2つの発射場と桜島の位置関係が分かります。"
+      ],
+      "photos": [
+        {
+          "src": "data/images/learn/uchinoura.jpg",
+          "alt": "内之浦宇宙空間観測所の全景",
+          "caption": "内之浦宇宙空間観測所（肝付町）",
+          "credit": "提供：JAXA",
+          "sourceUrl": "https://fanfun.jaxa.jp/visit/uchinoura/"
+        },
+        {
+          "src": "data/images/learn/tanegashima.jpg",
+          "alt": "種子島宇宙センターの大型ロケット発射場",
+          "caption": "種子島宇宙センター 大型ロケット発射場（南種子町）",
+          "credit": "提供：JAXA",
+          "sourceUrl": "https://fanfun.jaxa.jp/visit/tanegashima/"
+        },
+        {
+          "src": "data/images/learn/epsilon3.jpg",
+          "alt": "イプシロンロケット3号機の打ち上げ",
+          "caption": "発射台に立つイプシロンロケット（内之浦）",
+          "credit": "提供：JAXA",
+          "sourceUrl": "https://fanfun.jaxa.jp/countdown/epsilon3/ep3_anatomy.html"
+        },
+        {
+          "src": "data/images/learn/alos2.jpg",
+          "alt": "だいち2号の外観",
+          "caption": "だいち2号（ALOS-2）の想像図",
+          "credit": "提供：JAXA",
+          "sourceUrl": "https://www.jaxa.jp/projects/sat/alos2/index_j.html"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1970年2月11日",
+          "place": "内之浦",
+          "text": "日本初の人工衛星「おおすみ」を打ち上げ"
+        },
+        {
+          "date": "2014年5月24日",
+          "place": "種子島",
+          "text": "だいち2号（ALOS-2）をH-IIAロケット24号機で打ち上げ"
+        },
+        {
+          "date": "2014年11月6日",
+          "place": "ロシア",
+          "text": "ASNARO-1をドニエプルロケットで打ち上げ（鹿児島ではない）"
+        },
+        {
+          "date": "2018年1月18日",
+          "place": "内之浦",
+          "text": "ASNARO-2をイプシロンロケット3号機で打ち上げ"
+        },
+        {
+          "date": "2024年7月1日",
+          "place": "種子島",
+          "text": "だいち4号（ALOS-4）をH3ロケット3号機で打ち上げ"
+        }
+      ],
+      "sakurajima": {
+        "text": "地図で発射場の場所を見る",
+        "layer": "space"
+      },
+      "links": [
+        {
+          "label": "JAXA 内之浦宇宙空間観測所（見学案内）",
+          "url": "https://fanfun.jaxa.jp/visit/uchinoura/"
+        },
+        {
+          "label": "JAXA 種子島宇宙センター（見学案内）",
+          "url": "https://fanfun.jaxa.jp/visit/tanegashima/"
+        },
+        {
+          "label": "NEC ASNARO-2 打ち上げのお知らせ",
+          "url": "https://jpn.nec.com/press/201801/20180118_01.html"
+        }
+      ],
+      "sources": [
+        "JAXA 内之浦宇宙空間観測所・種子島宇宙センター パンフレット",
+        "三菱重工・JAXA H-IIAロケット24号機打上げ結果（2014）",
+        "NEC ASNARO-2打ち上げのお知らせ（2018）",
+        "文部科学省 イプシロンロケット3号機によるASNARO-2打上げについて（2018）",
+        "JST サイエンスポータル（2024年7月2日）",
+        "写真：JAXA（教育目的での利用）"
+      ]
     }
   ],
   "glossary": [

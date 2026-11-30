@@ -1,0 +1,279 @@
+{
+ "type": "FeatureCollection",
+ "source": "防災科学技術研究所 J-SHIS（全国地震動予測地図2024年版、平均ケース）の断層モデル。地震調査研究推進本部の長期評価に基づく。断層面の上端をつないだ線で、地表の正確な位置ではない。",
+ "retrieved": "2026-11-30",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "G030191",
+    "name": "鹿児島湾東縁断層帯"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.802,
+       31.699
+      ],
+      [
+       130.8193,
+       31.6488
+      ]
+     ],
+     [
+      [
+       130.82,
+       31.649
+      ],
+      [
+       130.7633,
+       31.5593
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "G030192",
+    "name": "鹿児島湾西縁断層帯"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.61,
+       31.65
+      ],
+      [
+       130.5302,
+       31.5332
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "G030193",
+    "name": "池田湖西断層帯"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.583,
+       31.27
+      ],
+      [
+       130.5248,
+       31.2004
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013401",
+    "name": "出水断層帯"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.42,
+       32.159
+      ],
+      [
+       130.2478,
+       32.0252
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013501",
+    "name": "甑断層帯 上甑島北東沖区間"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.045,
+       32.08
+      ],
+      [
+       129.9239,
+       31.9105
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013502",
+    "name": "甑断層帯 甑区間"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       129.994,
+       31.793
+      ],
+      [
+       130.12,
+       31.7815
+      ]
+     ],
+     [
+      [
+       129.994,
+       31.793
+      ],
+      [
+       129.7492,
+       31.6213
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013601",
+    "name": "市来断層帯 市来区間"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.112,
+       31.726
+      ],
+      [
+       130.4285,
+       31.7241
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013602",
+    "name": "市来断層帯 甑海峡中央区間"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       129.922,
+       31.451
+      ],
+      [
+       130.1529,
+       31.774
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "F013603",
+    "name": "市来断層帯 吹上浜西方沖区間"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.31,
+       31.646
+      ],
+      [
+       130.1374,
+       31.4877
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "G030172",
+    "name": "種子島北部断層"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       131.072,
+       30.683
+      ],
+      [
+       130.9864,
+       30.7887
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "G030173",
+    "name": "屋久島南岸断層帯"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       130.634,
+       30.289
+      ],
+      [
+       130.5786,
+       30.2467
+      ]
+     ],
+     [
+      [
+       130.579,
+       30.247
+      ],
+      [
+       130.4643,
+       30.2367
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -339,3 +339,73 @@ body {
   opacity: 0; transition: opacity 0.25s; pointer-events: none;
 }
 .map-gesture-hint.show { opacity: 1; }
+
+/* ---- 2026-11-30: 桜島の鼓動・発射場ピン・活断層 ---- */
+.pulse-block { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--panel-bg); }
+.pulse-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pulse-head h3 { margin: 0; font-size: 0.9rem; }
+.pulse-slider { width: 100%; margin: 10px 0 4px; accent-color: var(--accent); }
+.pulse-date { margin: 0 0 6px; font-size: 0.85rem; font-weight: bold; }
+.pulse-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pulse-label { margin: 0 0 2px; font-size: 0.72rem; color: var(--text-muted); }
+@media (max-width: 960px) { .pulse-grid { grid-template-columns: minmax(0, 1fr); } }
+.pulse-heart span { display: block; width: 28px; height: 28px; border-radius: 50%; background: rgba(224, 123, 32, 0.85); box-shadow: 0 0 0 4px rgba(224, 123, 32, 0.25); animation: beat var(--beat, 1.6s) ease-in-out infinite; transform: scale(var(--s, 1)); }
+.pulse-heart.deflate span { background: rgba(31, 78, 140, 0.85); box-shadow: 0 0 0 4px rgba(31, 78, 140, 0.25); }
+@keyframes beat { 0%, 100% { transform: scale(var(--s, 1)); } 15% { transform: scale(calc(var(--s, 1) * 1.25)); } 30% { transform: scale(var(--s, 1)); } 45% { transform: scale(calc(var(--s, 1) * 1.12)); } }
+@media (prefers-reduced-motion: reduce) { .pulse-heart span { animation: none; } }
+.space-pin { font-size: 20px; line-height: 26px; text-align: center; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)); }
+.fault-note { margin-top: 6px; }
+.lesson-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.lesson-photo { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); }
+.lesson-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.lesson-photo .photo-missing { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text-muted); background: var(--badge-neutral-bg); }
+.lesson-photo figcaption { padding: 6px 8px; font-size: 0.72rem; line-height: 1.5; }
+.lesson-photo .credit { display: block; color: var(--text-muted); }
+.sat-card .sat-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 6px; display: block; }
+.timeline { list-style: none; padding: 0; margin: 10px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 8px 14px; font-size: 0.85rem; line-height: 1.6; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.timeline .tl-date { font-weight: bold; margin-right: 6px; }
+.pulse-head .btn { flex: 0 0 auto; width: auto; padding: 6px 14px; }
+/* 断面図を横いっぱいに（2026-11-30） */
+.pulse-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+/* 鼓動：出来事の凡例と表示（2026-11-30） */
+.pulse-legend { margin: 2px 0 6px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.6; }
+.pulse-legend .lg { font-weight: bold; margin-right: 2px; }
+.pulse-legend .lg.v, .pulse-ev.v::before { color: #c0392b; }
+.pulse-legend .lg.q, .pulse-ev.q::before { color: #2b6cd9; }
+.pulse-events { min-height: 1.4em; margin: 0 0 6px; font-size: 0.78rem; }
+.pulse-ev { display: block; }
+.pulse-ev::before { content: "┊ "; font-weight: bold; }
+/* 2026-11-30: 凡例を1行ずつ、切替ボタンを地図の上に、鼓動の注釈 */
+.pulse-legend { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.pulse-legend .lg-sw { flex: 0 0 auto; }
+.map-panel .image-type-switch { margin: 0 0 8px; }
+.pulse-notes { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.pulse-notes h3 { font-size: 0.85rem; margin: 0 0 6px; }
+/* まなぶ：レベルごとの色（2026-11-30） */
+.lesson-level.lv-basic { background: #e3edf9; color: #1f4e8c; }
+.lesson-level.lv-try   { background: #fdebd6; color: #9a4b0c; }
+.lesson-level.lv-adv   { background: #ece4f7; color: #5b3a94; }
+body.dark .lesson-level.lv-basic { background: #1d3150; color: #a9c8f0; }
+body.dark .lesson-level.lv-try   { background: #4a3017; color: #f5c58f; }
+body.dark .lesson-level.lv-adv   { background: #352850; color: #cdb8ef; }
+/* 地図のピン */
+.map-pin { background: none; border: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
+/* 鼓動の地図表示の試作（案A：基線、案B：波紋） */
+.sta-label { font-size: 11px; padding: 1px 5px; }
+.sta-arrow { background: none; border: none; }
+.sta-arrow span { position: absolute; left: 0; top: 0; display: block; font-size: 24px; line-height: 1; text-align: center; font-weight: bold; text-shadow: 0 0 3px #fff, 0 0 3px #fff; transition: transform 0.3s; }
+.pulse-ripple { background: none; border: none; }
+.pulse-ripple i { position: absolute; left: 0; top: 0; width: var(--size, 120px); height: var(--size, 120px); margin: calc(var(--size, 120px) / -2) 0 0 calc(var(--size, 120px) / -2); border: 3px solid #e07b20; border-radius: 50%; opacity: 0; pointer-events: none; }
+.pulse-ripple.on i { animation: ripple var(--dur, 3s) ease-out infinite; }
+.pulse-ripple.on i:nth-child(2) { animation-delay: calc(var(--dur, 3s) / 3); }
+.pulse-ripple.on i:nth-child(3) { animation-delay: calc(var(--dur, 3s) * 2 / 3); }
+@keyframes ripple { 0% { transform: scale(0.15); opacity: 0.85; } 100% { transform: scale(1); opacity: 0; } }
+/* 変動サマリーの前置きと、誤差の範囲の行（2026-11-30） */
+.stat-lead { font-size: 0.75rem; color: var(--text-muted); margin: 0 0 6px; line-height: 1.6; }
+.stat-row.stat-dim { opacity: 0.6; }
+.trend-note .tn-orange { color: #c2621f; font-weight: bold; }
+.trend-note .tn-red { color: #c0392b; font-weight: bold; }
+body.dark .trend-note .tn-orange { color: #f0a066; }
+body.dark .trend-note .tn-red { color: #f08a7e; }

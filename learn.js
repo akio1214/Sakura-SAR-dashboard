@@ -46,7 +46,7 @@
   function renderList() {
     const cards = data.lessons.map(l => `
       <button class="lesson-card" data-id="${esc(l.id)}" ${l.status !== 'published' ? 'disabled' : ''}>
-        <span class="lesson-meta"><span class="lesson-level">${esc(l.level)}</span>${esc(l.id)}・約${esc(l.minutes)}分${l.status !== 'published' ? '（準備中）' : ''}</span>
+        <span class="lesson-meta"><span class="lesson-level lv-${({ 'きほん': 'basic', 'やってみよう': 'try', 'はってん': 'adv' })[l.level] || 'basic'}">${esc(l.level)}</span>${esc(l.id)}・約${esc(l.minutes)}分${l.status !== 'published' ? '（準備中）' : ''}</span>
         <span class="lesson-title">${esc(l.title)}</span>
         <span class="lesson-one">${esc(l.oneLine)}</span>
       </button>`).join('');
@@ -69,10 +69,15 @@
     const l = data.lessons[idx];
     const used = new Set();
     const body = (l.body || []).map(p => `<p>${linkTerms(p, used)}</p>`).join('');
+    // 写真：ファイルが無いときは「写真を準備中」の枠を出す（出典は必ず表示）
+    const photoTag = (ph, cls) => `<img class="${cls}" src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;photo-missing&quot;>写真を準備中</div>'">`;
     const cards = (l.cards || []).map(c => `
-      <div class="sat-card"><h4>${esc(c.name)}</h4>
+      <div class="sat-card">${c.photo ? photoTag(c.photo, 'sat-photo') + `<span class="lesson-sources">${esc(c.photo.credit)}${c.photo.sourceUrl ? `（<a href="${esc(c.photo.sourceUrl)}" target="_blank" rel="noopener">出典</a>）` : ''}</span>` : ''}<h4>${esc(c.name)}</h4>
         <dl><dt>運用</dt><dd>${esc(c.agency)}</dd><dt>センサー</dt><dd>${esc(c.sensor)}</dd><dt>性能など</dt><dd>${esc(c.spec)}</dd></dl>
         <p>${esc(c.note)}</p></div>`).join('');
+    const photos = (l.photos || []).length ? `<div class="lesson-photos">${l.photos.map(ph => `
+      <figure class="lesson-photo">${photoTag(ph, '')}<figcaption>${esc(ph.caption)}<span class="credit">${esc(ph.credit)}${ph.sourceUrl ? `（<a href="${esc(ph.sourceUrl)}" target="_blank" rel="noopener">出典</a>）` : ''}</span></figcaption></figure>`).join('')}</div>` : '';
+    const timeline = (l.timeline || []).length ? `<h3>鹿児島と衛星の年表</h3><ul class="timeline">${l.timeline.map(t => `<li><span class="tl-date">${esc(t.date)}</span>【${esc(t.place)}】${esc(t.text)}</li>`).join('')}</ul>` : '';
     const steps = l.steps ? `<ol class="lesson-steps">${l.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
     const tip = l.tip ? `<p class="lesson-tip">${esc(l.tip)}</p>` : '';
     const sj = l.sakurajima ? `<button class="btn btn-primary try-btn" id="tryBtn">${esc(l.sakurajima.text)}</button>` : '';
@@ -82,12 +87,14 @@
     learnView.innerHTML = `
       <article class="learn-wrap lesson">
         <button class="back-btn" id="backBtn">← 一覧にもどる</button>
-        <p class="lesson-meta"><span class="lesson-level">${esc(l.level)}</span>${esc(l.id)}・約${esc(l.minutes)}分</p>
+        <p class="lesson-meta"><span class="lesson-level lv-${({ 'きほん': 'basic', 'やってみよう': 'try', 'はってん': 'adv' })[l.level] || 'basic'}">${esc(l.level)}</span>${esc(l.id)}・約${esc(l.minutes)}分</p>
         <h2>${esc(l.title)}</h2>
         <p class="lesson-lead">${esc(l.oneLine)}</p>
         ${l.figure ? `<div class="lesson-figure">${l.figure}</div>` : ''}
+        ${photos}
         ${body}
         <div class="term-pop" id="termPop" hidden></div>
+        ${timeline}
         ${cards ? `<div class="sat-grid">${cards}</div>` : ''}
         ${steps}${tip}${sj}${links}${sources}
         <nav class="lesson-nav">
@@ -119,6 +126,10 @@
           const b = [...document.querySelectorAll('.image-type-btn')].find(x => x.textContent.includes('干渉縞'));
           if (b) b.click();
         }
+      }
+      if (s.layer === 'space') {
+        const t = document.getElementById('layerSpace');
+        if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event('change')); }
       }
       if (s.layer === 'ash') {
         const t = document.getElementById('layerAsh');

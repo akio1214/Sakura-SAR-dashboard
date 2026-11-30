@@ -43,7 +43,10 @@
         <label class="layer-toggle"><input type="checkbox" id="layerInsar" checked> 地盤変動（InSAR）</label>
         <label class="layer-toggle"><input type="checkbox" id="layerPort" checked> 避難港</label>
         <label class="layer-toggle"><input type="checkbox" id="layerHeritage" checked> 文化財</label>
-        <label class="layer-toggle"><input type="checkbox" id="layerAsh"> 降灰の可能性（試作）</label>
+        <label class="layer-toggle"><input type="checkbox" id="layerAsh" checked> 降灰の可能性（試作）</label>
+        <label class="layer-toggle"><input type="checkbox" id="layerPulse" checked> 桜島の鼓動（再現イメージ）</label>
+        <label class="layer-toggle"><input type="checkbox" id="layerFault" checked> 活断層（地震本部の評価）</label>
+        <label class="layer-toggle"><input type="checkbox" id="layerSpace" checked> ロケット発射場（内之浦・種子島）</label>
       </section>
 
       <section class="control-block ash-block" id="ashBlock" hidden>
@@ -71,14 +74,28 @@
     </aside>
 
     <section class="map-panel">
-      <div id="map"></div>
       <div class="image-type-switch" id="imageTypeSwitch"></div>
+      <div id="map"></div>
       <div class="legend" id="legend">
         <span class="legend-label" id="legendLabelLow">沈む −10cm</span>
         <span class="legend-bar" id="legendBar"></span>
         <span class="legend-label" id="legendLabelHigh">盛り上がる +10cm</span>
       </div>
       <p class="map-caption" id="mapCaption">日付を選択してください</p>
+      <section class="pulse-block" id="pulseBlock" hidden>
+        <div class="pulse-head">
+          <h3>桜島の鼓動（観測データの再現イメージ）</h3>
+          <button id="pulsePlay" class="btn btn-primary">▶ 再生</button>
+        </div>
+        <input type="range" id="pulseSlider" class="pulse-slider" aria-label="時間を動かす">
+        <p class="pulse-date"><span id="pulseDate">-</span>　<span id="pulseValue"></span></p>
+        <div class="pulse-events" id="pulseEvent"></div>
+        <div class="pulse-grid">
+          <div><p class="pulse-label">観測値の移り変わり</p><div id="pulseChart"></div><p class="pulse-legend"><svg class="lg-sw" width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,3"/></svg>赤い点線：桜島の火山の出来事（噴火警戒レベルなど）</p>
+          <p class="pulse-legend"><svg class="lg-sw" width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" stroke="#2b6cd9" stroke-width="2" stroke-dasharray="4,3"/></svg>青い点線：大きな地震（桜島から150km以内のM6以上・30km以内のM5以上）</p></div>
+          <div><p class="pulse-label">鹿児島市（城山展望台）から見た桜島　左：北／右：南</p><div id="pulseCross"></div></div>
+        </div>
+      </section>
     </section>
 
     <section class="summary-panel">
@@ -94,11 +111,17 @@
       <div id="statsList" class="stats-list"></div>
 
       <div class="trend-block">
-        <h3>変動トレンド（過去の観測）</h3>
+        <h3>変動トレンド（この解析期間）</h3>
         <div id="trendChart" class="trend-chart"></div>
       </div>
 
       <p id="resultSummary" class="result-summary">日付を選択してください。</p>
+      <section class="pulse-notes" id="pulseNotes">
+        <h3>桜島の鼓動について（注釈）</h3>
+        <p class="control-hint">2015年8月15〜16日の急な伸び（約3cm）は大きな地震ではなく、南岳の真下（海面下1〜3km）にマグマが板のように入り込んだ（ダイク貫入）ためです（気象庁・火山噴火予知連絡会）。大きな地震のときには、この基線に1cmを超える変化は見られません。</p>
+        <p class="control-hint" id="pulseNote"></p>
+      </section>
+      <p class="control-hint fault-note" id="faultNote" hidden>活断層：防災科学技術研究所 J-SHIS（全国地震動予測地図2024年版）の断層モデル。地震調査研究推進本部の長期評価にもとづきます。赤い破線は断層面の上端をつないだおおよその位置で、地表の正確な位置ではありません。出水断層帯の周辺は、拡大すると国土地理院の1:25,000活断層図（地表の正確な位置）も表示されます。衛星で解析したものではありません。線から離れた場所が安全という意味でもありません。</p>
 
       <div class="action-row">
         <button id="shareBtn" class="btn btn-primary">共有する</button>
@@ -115,6 +138,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
+  <script src="pulse.js"></script>
   <script src="learn.js"></script>
 </body>
 </html>
