@@ -60,6 +60,7 @@
 
   const slider = document.getElementById('pulseSlider');
   const playBtn = document.getElementById('pulsePlay');
+  const nextBtn = document.getElementById('pulseNext');
   const dateEl = document.getElementById('pulseDate');
   const valEl = document.getElementById('pulseValue');
   let titleLabel = '', sinceLabel = '';
@@ -135,7 +136,7 @@
     if (!evEl) return;
     const near = [...events.map(e => ({ ...e, kind: 'v' })), ...quakes.map(e => ({ ...e, kind: 'q' }))]
       .map(e => ({ ...e, dt: Math.abs(new Date(e.date).getTime() - t) })).filter(e => e.dt <= 20 * DAY).sort((a, b) => a.dt - b.dt);
-    evEl.innerHTML = near.length ? near.slice(0, 2).map(e => `<span class="pulse-ev ${e.kind === 'q' ? 'q' : 'v'}">${esc(e.date)}　${esc(e.label)}</span>`).join('') : '';
+    evEl.innerHTML = near.length ? near.slice(0, 1).map(e => `<span class="pulse-ev ${e.kind === 'q' ? 'q' : 'v'}">${esc(e.date)}　${esc(e.label)}</span>`).join('') : '';
   }
 
   // 桜島の姿：鹿児島市の城山展望台から東を向いて見た稜線（data/cross_section.json、国土地理院の標高から計算）
@@ -231,6 +232,20 @@
     }, 50);
   }
 
+  // 2026-12-01: 「次の出来事へ」ボタン。赤（火山）と青（地震）の点線を日付順にたどる。
+  // 再生中に押したら飛んだ先から再生を続け、止まっているときは飛んだ先で止まったまま。
+  function jumpNext() {
+    const idx = [...events, ...quakes]
+      .map(e => Math.round((new Date(e.date).getTime() - t0) / DAY))
+      .filter(i => i >= 0 && i <= Number(slider.max))
+      .sort((a, b) => a - b);
+    if (!idx.length) return;
+    const now = Number(slider.value);
+    const next = idx.find(i => i > now) ?? idx[0];   // 最後の出来事の後は最初に戻る
+    slider.value = String(next);
+    draw(current());
+  }
+
   function init(d, ev) {
     data = d;
     events = ev || [];
@@ -253,6 +268,7 @@
 
   slider.addEventListener('input', () => draw(current()));
   playBtn.addEventListener('click', play);
+  if (nextBtn) nextBtn.addEventListener('click', jumpNext);
 
   Promise.all([
     fetch('data/pulse.json').then(r => r.json()),
