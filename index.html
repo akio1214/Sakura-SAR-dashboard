@@ -85,7 +85,10 @@
       <section class="pulse-block" id="pulseBlock" hidden>
         <div class="pulse-head">
           <h3>桜島の鼓動（観測データの再現イメージ）</h3>
-          <button id="pulsePlay" class="btn btn-primary">▶ 再生</button>
+          <div class="pulse-btns">
+            <button id="pulsePlay" class="btn btn-primary">▶ 再生</button>
+            <button id="pulseNext" class="btn" title="次の赤・青の点線（出来事）まで進みます">⏭ 次の出来事</button>
+          </div>
         </div>
         <input type="range" id="pulseSlider" class="pulse-slider" aria-label="時間を動かす">
         <div class="pulse-date"><span class="pv-line"><span id="pulseDate">-</span>　<span id="pulseTitle"></span></span><span id="pulseValue"></span></div>
