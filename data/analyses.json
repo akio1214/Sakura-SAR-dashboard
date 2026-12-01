@@ -34,8 +34,8 @@
     "trendValueMm": 24,
     "summary": "2015年8月の山体膨張をはさむ期間を、電波を左向きに出す観測でとらえた組です。西側が盛り上がる向き（最大約6cm）、東側が沈む向き（最大約5cm）に分かれて見えます。国土地理院の結果とも一致します。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.87）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p30_150706_150817_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p30_150706_150817_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p30_150706_150817_fringe.png",
     "imageBounds": [
       [
@@ -83,8 +83,8 @@
     "trendValueMm": 25,
     "summary": "2015年8月の山体膨張を、反対向き（北行き）の観測でとらえた組です。火口のまわりが最大約8cm盛り上がっています。国土地理院の結果（最大8cm程度）と一致します。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.91）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p131_150721_150818_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p131_150721_150818_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p131_150721_150818_fringe.png",
     "imageBounds": [
       [
@@ -132,8 +132,8 @@
     "trendValueMm": 14,
     "summary": "2015年8月15日に火山性地震が多発し、山が急にふくらみました（噴火警戒レベル4）。この期間、火口の南東側が最大約16cm盛り上がっています。国土地理院の結果（最大16cm程度）と一致します。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.86）",
-    "colorRangeCm": 20.0,
-    "imageUrl": "data/images/alos2_p23_150810_150824_disp.png",
+    "colorRangeCm": 10.0,
+    "imageUrl": "data/images/alos2_p23_150810_150824_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p23_150810_150824_fringe.png",
     "imageBounds": [
       [
@@ -181,8 +181,8 @@
     "trendValueMm": -4,
     "summary": "噴火警戒レベル4の期間ですが、国土地理院も自身の解析も、目立つ変動は見られません。8月15日の膨張はこの期間の前に起きていて、その後は止まっていたことが分かります。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.95）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p30_150817_150831_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p30_150817_150831_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p30_150817_150831_fringe.png",
     "imageBounds": [
       [
@@ -230,8 +230,8 @@
     "trendValueMm": -35,
     "summary": "2015年8月の膨張のあとの約5か月です。南岳の東側が、最大約7cm沈む向きに動きました（国土地理院：最大6cm程度）。変動の中心は、国土地理院より少し山頂寄りに出ています。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.55、おおむね一致）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p23_150824_160208_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p23_150824_160208_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p23_150824_160208_fringe.png",
     "imageBounds": [
       [
@@ -279,8 +279,8 @@
     "trendValueMm": -3,
     "summary": "2022年7月24日の噴火（噴火警戒レベル5）をはさむ期間ですが、国土地理院も自身の解析も、目立つ地盤の変動は見られません。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.86）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p131_220628_220726_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p131_220628_220726_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p131_220628_220726_fringe.png",
     "imageBounds": [
       [
@@ -328,8 +328,8 @@
     "trendValueMm": 11,
     "summary": "約5か月の期間で、山頂付近がわずかに盛り上がる向きに動いて見えます（最大約5cm）。国土地理院の画像でも、同じ場所に小さな変化があります。",
     "gsiCheck": "国土地理院と比べて確認済み（一致度0.81）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p23_230605_231106_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p23_230605_231106_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p23_230605_231106_fringe.png",
     "imageBounds": [
       [
@@ -377,8 +377,8 @@
     "trendValueMm": 3,
     "summary": "国土地理院も「目立つ変動はない」とした期間です。火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
     "gsiCheck": "国土地理院の画像と見比べて確認済み",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p21_250509_250523_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p21_250509_250523_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p21_250509_250523_fringe.png",
     "imageBounds": [
       [
@@ -426,8 +426,8 @@
     "trendValueMm": -15,
     "summary": "火口のまわりが、わずかに沈む向きに動いて見えます。ただし大きさは誤差と同じくらいで、空気中の水蒸気の影響の可能性もあるため、沈んだとは言い切れません。",
     "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p132_251005_251116_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p132_251005_251116_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p132_251005_251116_fringe.png",
     "imageBounds": [
       [
@@ -475,8 +475,8 @@
     "trendValueMm": -13,
     "summary": "この期間は、島の19%しか測れませんでした（2回の撮影位置が約2.7km離れていたため）。数字は参考程度に見てください。",
     "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p21_251024_251121_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p21_251024_251121_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p21_251024_251121_fringe.png",
     "imageBounds": [
       [
@@ -524,8 +524,8 @@
     "trendValueMm": -23,
     "summary": "火口のまわりが、沈む向きに最大約5cm動いて見えます。前の期間（2025-10-05〜）から続けて見られますが、空気中の水蒸気の影響の可能性もあるため、沈んだとは言い切れません。",
     "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p132_251116_251228_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p132_251116_251228_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p132_251116_251228_fringe.png",
     "imageBounds": [
       [
@@ -573,8 +573,8 @@
     "trendValueMm": -5,
     "summary": "火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
     "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p21_251121_251219_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p21_251121_251219_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p21_251121_251219_fringe.png",
     "imageBounds": [
       [
@@ -622,8 +622,8 @@
     "trendValueMm": -1,
     "summary": "火口のまわりの動きは誤差の範囲で、目立つ変動はありません。",
     "gsiCheck": "国土地理院の公表なし（確かめた手順で解析）",
-    "colorRangeCm": 10.0,
-    "imageUrl": "data/images/alos2_p21_251219_260116_disp.png",
+    "colorRangeCm": 5.0,
+    "imageUrl": "data/images/alos2_p21_251219_260116_disp_v2.png",
     "wrappedImageUrl": "data/images/alos2_p21_251219_260116_fringe.png",
     "imageBounds": [
       [

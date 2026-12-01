@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>桜島観光防災ダッシュボード（試作）</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="style.css?v=20261201b">
+<link rel="stylesheet" href="style.css?v=20261201d">
 </head>
 <body>
   <header class="app-header">
@@ -77,9 +77,9 @@
       <div class="image-type-switch" id="imageTypeSwitch"></div>
       <div id="map"></div>
       <div class="legend" id="legend">
-        <span class="legend-label" id="legendLabelLow">沈む −10cm</span>
+        <span class="legend-label" id="legendLabelLow">沈む −5cm以上</span>
         <span class="legend-bar" id="legendBar"></span>
-        <span class="legend-label" id="legendLabelHigh">盛り上がる +10cm</span>
+        <span class="legend-label" id="legendLabelHigh">盛り上がる +5cm以上</span>
       </div>
       <p class="map-caption" id="mapCaption">日付を選択してください</p>
       <section class="pulse-block" id="pulseBlock" hidden>
@@ -140,8 +140,8 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=20261201b"></script>
-  <script src="pulse.js?v=20261201b"></script>
-  <script src="learn.js?v=20261201b"></script>
+  <script src="script.js?v=20261201d"></script>
+  <script src="pulse.js?v=20261201d"></script>
+  <script src="learn.js?v=20261201d"></script>
 </body>
 </html>

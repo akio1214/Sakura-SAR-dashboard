@@ -88,18 +88,20 @@ const legendLabelHigh = document.getElementById('legendLabelHigh');
 const coherenceLabel = { high: '信頼度: 高', medium: '信頼度: 中', low: '信頼度: 低' };
 const statIcon = { up: '↑', down: '↓', expand: '↘' };
 
-// 2026-11-24: だいち2号（ISCE2）の画像に合わせた色の見本。変動量は全組共通の ±10cm（赤＝衛星に近づく、青＝遠ざかる）
+// 2026-11-24: だいち2号（ISCE2）の画像に合わせた色の見本。2026-12-01: 変動量は ±5cm（大きく動いた組は ±10cm）で濃く塗り直した（赤・橙＝衛星に近づく、青＝遠ざかる）
 const legendPresets = {
-  displacement: { style: 'diverging', low: '沈む −10cm', high: '盛り上がる +10cm' },
+  displacement: { style: 'diverging', low: '沈む −5cm以上', high: '盛り上がる +5cm以上' },
   phase: { style: 'cyclic', low: '縞1周', high: '＝約11.9cm' },
   coherence: { style: 'grayscale', low: 'コヒーレンス 低', high: 'コヒーレンス 高' }
 };
 
-let currentRangeCm = 10;   // 2026-11-24: 変動量の色の幅は組ごと（ふつう±10cm、大きく動いた組は±20cm）
+let currentRangeCm = 5;   // 変動量の色の幅は組ごと（2026-12-01から、ふつう±5cm、大きく動いた組は±10cm）
 function setLegend(kind) {
   const preset = legendPresets[kind] || legendPresets.displacement;
   let low = preset.low, high = preset.high;
-  if (kind === 'displacement' && currentRangeCm) { low = `沈む −${currentRangeCm}cm`; high = `盛り上がる +${currentRangeCm}cm`; }
+  if (kind === 'displacement' && currentRangeCm) { low = `沈む −${currentRangeCm}cm以上`; high = `盛り上がる +${currentRangeCm}cm以上`; }
+  const legendRow = legendBar.parentElement;
+  if (legendRow) legendRow.style.visibility = kind === 'none' ? 'hidden' : '';
   legendLabelLow.textContent = low;
   legendLabelHigh.textContent = high;
   ['grayscale', 'diverging', 'cyclic'].forEach(c => legendBar.classList.toggle(c, preset.style === c));
@@ -152,7 +154,7 @@ function renderStats(stats, entry) {
 //   値は火口から半径2.5kmの中の真ん中の値（中央値）。誤差の目安は足すほど大きくなる（2乗の和の平方根）。
 //   下に、気象庁の月ごとの噴火回数（棒）と、大きな出来事の日（縦の点線）を重ねる。
 let eventData = null;
-fetch('data/events.json').then(r => r.json()).then(d => { eventData = d; }).catch(() => { eventData = null; });
+fetch('data/events.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { eventData = d; }).catch(() => { eventData = null; });
 
 function chainFor(entry, doneEntries) {
   const same = doneEntries.filter(e => e.track && e.track === entry.track).sort((a, b) => a.date.localeCompare(b.date));
@@ -235,7 +237,7 @@ function renderTrend(entry, doneEntries) {
   svg += `<text x="${X(d1) + 5}" y="${Y(v) + (v >= 0 ? -4 : 10)}" font-size="8.5" fill="currentColor">${v >= 0 ? '+' : ''}${v.toFixed(1)}cm</text>`;
   svg += '</svg>';
   trendChart.innerHTML = svg + `<p class="trend-note">選んだ解析期間（網かけ）の、${what}の動きです。始まりの日を0とし、縦の太い線は誤差の目安（±${e.toFixed(1)}cm）です。</p>
-    <p class="trend-note"><span class="tn-orange">■ オレンジの棒：その月に桜島で起きた噴火の回数</span>（気象庁が数えた「爆発」と一定規模以上の噴火。月ごとに数え直すので、棒の上の「6月 103回」は6月の1か月間の回数です）</p>
+    <p class="trend-note"><span class="tn-orange">■ オレンジの棒：その月に桜島で起きた噴火の回数</span>（気象庁が数えた「爆発」と一定規模以上の噴火。月ごとに数え直すので、例えば棒の上の「6月 103回」は6月の1か月間の回数です）</p>
     <p class="trend-note"><span class="tn-red">┊ 赤い点線：大きな出来事の日</span>（噴火警戒レベルの引き上げ・引き下げ、大きな噴火など。マウスを乗せると内容が出ます）</p>
     <p class="trend-note">同じ時期に起きたことは分かりますが、原因と結果の関係までは分かりません。</p>`;
 }
@@ -265,6 +267,19 @@ function renderImageTypeSwitch(entry) {
     imageTypeSwitch.appendChild(btn);
   });
 
+  // 2026-12-01: 解析画像を消して地図だけを見るボタン（他のレイヤーはそのまま）
+  const off = document.createElement('button');
+  off.className = 'image-type-btn image-off-btn';
+  off.textContent = '画像を隠す';
+  off.title = '変動量・干渉縞の画像を消して、下の地図を見ます（ほかのレイヤーはそのまま）';
+  off.addEventListener('click', () => {
+    imageTypeSwitch.querySelectorAll('.image-type-btn').forEach(b => b.classList.remove('selected'));
+    off.classList.add('selected');
+    setOverlayImage('data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==');
+    setLegend('none');
+  });
+  imageTypeSwitch.appendChild(off);
+
   setLegend('displacement');
 }
 
@@ -272,7 +287,7 @@ function showResult(entry, allDone) {
   mapCaption.textContent = entry.pairLabel + '（' + (entry.satellite || 'だいち2号（ALOS-2）') + '／プロトタイプ）';
 
   if (insarOverlay) { map.removeLayer(insarOverlay); insarOverlay = null; }
-  currentRangeCm = (entry && entry.colorRangeCm) || 10;
+  currentRangeCm = (entry && entry.colorRangeCm) || 5;
   imageTypeSwitch.innerHTML = '';
   setLegend('displacement');
 
@@ -308,7 +323,7 @@ function showResult(entry, allDone) {
   }
 }
 
-fetch('data/analyses.json')
+fetch('data/analyses.json', { cache: 'no-cache' })
   .then(res => res.json())
   .then(data => {
     const doneEntries = data.filter(e => e.status === 'done');
@@ -341,7 +356,7 @@ const ashBlock = document.getElementById('ashBlock');
 const ashToggle = document.getElementById('layerAsh');
 const escapeHtml = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-fetch('data/ash.json').then(r => r.json()).then(ash => {
+fetch('data/ash.json', { cache: 'no-cache' }).then(r => r.json()).then(ash => {
   ashOverlay = L.imageOverlay(ash.imageUrl, ash.imageBounds, { opacity: 1 });
   (ash.points || []).forEach(p => {
     const icon = L.divIcon({ className: 'ash-point', html: '△', iconSize: [18, 18] });
@@ -417,7 +432,7 @@ document.getElementById('layerSpace').addEventListener('change', (e) => {
 // 位置はあらかじめ data/faults.json に保存してある（外部の地図サーバーに頼らない）。
 const faultNote = document.getElementById('faultNote');
 let faultLayer = null;
-fetch('data/faults.json').then(r => r.json()).then(gj => {
+fetch('data/faults.json', { cache: 'no-cache' }).then(r => r.json()).then(gj => {
   faultLayer = L.geoJSON(gj, {
     style: { color: '#b3261e', weight: 3, opacity: 0.9, dashArray: '8 5' },
     onEachFeature: (f, layer) => layer.bindPopup(`<strong>${escapeHtml(f.properties.name)}</strong><br>地震調査研究推進本部の長期評価にもとづく断層（おおよその位置）`)

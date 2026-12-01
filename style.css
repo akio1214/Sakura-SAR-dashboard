@@ -178,7 +178,7 @@ body {
 }
 /* 2026-11-24: 変動量（青＝遠ざかる、白＝0、赤＝近づく）と干渉縞（色1周）の見本 */
 .legend-bar.diverging {
-  background: linear-gradient(90deg, #053061, #4393c3, #f7f7f7, #d6604d, #67001f);
+  background: linear-gradient(90deg, #08245c 0%, #1f5fbf 20%, #7fb2ea 38%, #f4f4ef 50%, #f6b26b 62%, #e0531f 80%, #7f0d0d 100%);
 }
 .legend-bar.cyclic {
   background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);

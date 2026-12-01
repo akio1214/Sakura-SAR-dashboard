@@ -156,7 +156,7 @@
   document.querySelectorAll('.help-btn').forEach(b => b.addEventListener('click', () => { location.hash = `learn/${b.dataset.lesson}`; }));
   window.addEventListener('hashchange', route);
 
-  fetch('data/learn.json').then(r => r.json()).then(d => { data = d; route(); })
+  fetch('data/learn.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { data = d; route(); })
     .catch(() => { tabLearn.disabled = true; tabLearn.title = '教材を読み込めませんでした'; });
   route();
 })();

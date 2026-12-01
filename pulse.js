@@ -271,10 +271,10 @@
   if (nextBtn) nextBtn.addEventListener('click', jumpNext);
 
   Promise.all([
-    fetch('data/pulse.json').then(r => r.json()),
-    fetch('data/events.json').then(r => r.json()).then(e => e.events).catch(() => []),
-    fetch('data/cross_section.json').then(r => r.json()).catch(() => null),
-    fetch('data/earthquakes.json').then(r => r.json()).then(e => e.events).catch(() => [])
+    fetch('data/pulse.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('data/events.json', { cache: 'no-cache' }).then(r => r.json()).then(e => e.events).catch(() => []),
+    fetch('data/cross_section.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
+    fetch('data/earthquakes.json', { cache: 'no-cache' }).then(r => r.json()).then(e => e.events).catch(() => [])
   ]).then(([d, ev, xs, eq]) => { xsec = xs; quakes = eq || []; init(d, ev); })
     .catch(() => { toggle.disabled = true; toggle.parentElement.title = '鼓動のデータを読み込めませんでした'; });
 
