@@ -454,6 +454,3 @@ body.dark .trend-note .tn-red { color: #f08a7e; }
 .pulse-ev { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
 @container (min-width: 560px) { .pulse-ev { display: -webkit-box; white-space: normal; } }
 
-/* 2026-12-01: 「次の出来事」ボタンの記号を三角＋縦線の図形に */
-#pulseNext { display: inline-flex; align-items: center; gap: 5px; }
-.ico-next { width: 0.8em; height: 0.8em; flex: 0 0 auto; }
