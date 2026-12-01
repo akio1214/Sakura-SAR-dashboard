@@ -430,3 +430,9 @@ body.dark .trend-note .tn-red { color: #f08a7e; }
   .pulse-events { height: 3.3em; }
   .pulse-ev { display: block; white-space: nowrap; text-overflow: ellipsis; }
 }
+
+/* 2026-12-01: 鼓動の日付と数値を3行に分け、数字の幅をそろえて再生中に文字がずれないように */
+.pulse-date { font-variant-numeric: tabular-nums; line-height: 1.6; min-height: 4.8em; }
+.pulse-date .pv-line { display: block; }
+#pulseValue .pv-line { font-weight: normal; }
+@container (max-width: 559px) { .pulse-date { min-height: 6.4em; } }

@@ -62,6 +62,7 @@
   const playBtn = document.getElementById('pulsePlay');
   const dateEl = document.getElementById('pulseDate');
   const valEl = document.getElementById('pulseValue');
+  let titleLabel = '', sinceLabel = '';
   const chartEl = document.getElementById('pulseChart');
   const crossEl = document.getElementById('pulseCross');
   const noteEl = document.getElementById('pulseNote');
@@ -95,9 +96,10 @@
   function draw(t) {
     const v = valueAt(t);
     const d = new Date(t);
-    dateEl.textContent = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    const p2 = (n) => String(n).padStart(2, '0');   // 月・日は常に2桁（再生中に文字がずれないように）
+    dateEl.textContent = `${d.getFullYear()}年${p2(d.getMonth() + 1)}月${p2(d.getDate())}日`;
     if (v == null) {
-      valEl.textContent = 'この時期は観測データがありません';
+      valEl.innerHTML = ''; valEl.textContent = 'この時期は観測データがありません';
       circles.forEach(c => c.setStyle({ fillOpacity: 0 }));
       const he = heart.getElement(); if (he) he.style.setProperty('--s', '1');
       drawCross(0);
@@ -119,7 +121,9 @@
     }
     const sg = (x) => (x > 0 ? '+' : '') + x.toFixed(1);
     const state = k > 0.25 ? '膨らんでいる' : k < -0.25 ? '縮んでいる' : 'ほぼ変化なし';
-    valEl.textContent = `${data.valueLabel}：${sg(v)} ${data.unit}` + (r == null ? '' : `／この${RATE_DAYS}日：${sg(r)} ${data.unit}（${state}）`);
+    // 1行目：日付＋項目名／2行目：基準からの伸び／3行目：この30日の変化
+    valEl.innerHTML = `<span class="pv-line">${sinceLabel}：${sg(v)} ${data.unit}</span>`
+      + (r == null ? '' : `<span class="pv-line">この${RATE_DAYS}日：${sg(r)} ${data.unit}（${state}）</span>`);
     updateMapStyle(k, r);
     drawCross(k);
     drawCursor(t);
@@ -218,7 +222,7 @@
   function play() {
     if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ 再生'; return; }
     if (current() >= t1) setT(t0);
-    const stepDays = Math.max(1, Math.round((t1 - t0) / DAY / 400));   // 全体を約20秒で
+    const stepDays = Math.max(1, Math.round((t1 - t0) / DAY / 900));   // 全体を約45秒で（2026-12-01 ゆっくりに）
     playBtn.textContent = '❚❚ 止める';
     timer = setInterval(() => {
       const t = current() + stepDays * DAY;
@@ -230,6 +234,10 @@
   function init(d, ev) {
     data = d;
     events = ev || [];
+    const m = /^(.*?)（(.*)）$/.exec(d.valueLabel || '');
+    titleLabel = m ? m[1] : (d.valueLabel || '');
+    sinceLabel = m ? m[2] : '基準から';
+    const tEl = document.getElementById('pulseTitle'); if (tEl) tEl.textContent = titleLabel;
     pts = d.series.map(p => ({ t: new Date(p.date).getTime(), v: p.value })).sort((a, b) => a.t - b.t);
     t0 = pts[0].t - 15 * DAY; t1 = pts[pts.length - 1].t + 15 * DAY;
     vmax = Math.max(0.5, ...pts.map(p => Math.abs(p.v)));
