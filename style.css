@@ -368,7 +368,6 @@ body {
 .timeline .tl-date { font-weight: bold; margin-right: 6px; }
 .pulse-head .btn { flex: 0 0 auto; width: auto; padding: 6px 14px; }
 /* 断面図を横いっぱいに（2026-11-30） */
-.pulse-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 /* 鼓動：出来事の凡例と表示（2026-11-30） */
 .pulse-legend { margin: 2px 0 6px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.6; }
 .pulse-legend .lg { font-weight: bold; margin-right: 2px; }
@@ -409,3 +408,25 @@ body.dark .lesson-level.lv-adv   { background: #352850; color: #cdb8ef; }
 .trend-note .tn-red { color: #c0392b; font-weight: bold; }
 body.dark .trend-note .tn-orange { color: #f0a066; }
 body.dark .trend-note .tn-red { color: #f08a7e; }
+
+/* 2026-12-01: スマホで写真が枠からはみ出さないように */
+.sat-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.sat-card, .lesson-photo { min-width: 0; }
+.sat-card img, .lesson-photo img { max-width: 100%; height: auto; }
+.sat-card .sat-photo, .lesson-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.lesson-photos { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+
+/* 2026-12-01: 鼓動の再生中に下の部分が上下に動かないよう、高さを固定（画面幅ではなく鼓動の枠の幅で切り替え） */
+#pulseBlock { container-type: inline-size; }
+.pulse-head { min-height: 2.6em; }
+.pulse-head h3 { min-width: 0; }
+.pulse-grid { grid-template-columns: minmax(0, 1fr); }
+.pulse-date { min-height: 6em; }
+.pulse-events { height: 6.4em; min-height: 0; overflow: hidden; line-height: 1.6; }
+.pulse-ev { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+@container (min-width: 560px) {
+  .pulse-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .pulse-date { min-height: 3.2em; }
+  .pulse-events { height: 3.3em; }
+  .pulse-ev { display: block; white-space: nowrap; text-overflow: ellipsis; }
+}
