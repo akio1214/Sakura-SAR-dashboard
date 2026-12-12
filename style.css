@@ -349,10 +349,13 @@ body {
 .pulse-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .pulse-label { margin: 0 0 2px; font-size: 0.72rem; color: var(--text-muted); }
 @media (max-width: 960px) { .pulse-grid { grid-template-columns: minmax(0, 1fr); } }
-.pulse-heart span { display: block; width: 28px; height: 28px; border-radius: 50%; background: rgba(224, 123, 32, 0.85); box-shadow: 0 0 0 4px rgba(224, 123, 32, 0.25); animation: beat var(--beat, 1.6s) ease-in-out infinite; transform: scale(var(--s, 1)); }
-.pulse-heart.deflate span { background: rgba(31, 78, 140, 0.85); box-shadow: 0 0 0 4px rgba(31, 78, 140, 0.25); }
-@keyframes beat { 0%, 100% { transform: scale(var(--s, 1)); } 15% { transform: scale(calc(var(--s, 1) * 1.25)); } 30% { transform: scale(var(--s, 1)); } 45% { transform: scale(calc(var(--s, 1) * 1.12)); } }
-@media (prefers-reduced-motion: reduce) { .pulse-heart span { animation: none; } }
+/* 2026-12-12: 外側の span で大きさ（--s）を決め、内側の i だけを鼓動させる。
+   アニメーションの中で変数を使うとスマホで毎コマ再計算になり、スクロールが重くなるため分けた */
+.pulse-heart span { display: block; width: 28px; height: 28px; transform: scale(var(--s, 1)); }
+.pulse-heart i { display: block; width: 100%; height: 100%; border-radius: 50%; background: rgba(224, 123, 32, 0.85); box-shadow: 0 0 0 4px rgba(224, 123, 32, 0.25); animation: beat var(--beat, 1.6s) ease-in-out infinite; will-change: transform; }
+.pulse-heart.deflate i { background: rgba(31, 78, 140, 0.85); box-shadow: 0 0 0 4px rgba(31, 78, 140, 0.25); }
+@keyframes beat { 0%, 30%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 45% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .pulse-heart i { animation: none; } }
 .space-pin { font-size: 20px; line-height: 26px; text-align: center; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)); }
 .fault-note { margin-top: 6px; }
 .lesson-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
